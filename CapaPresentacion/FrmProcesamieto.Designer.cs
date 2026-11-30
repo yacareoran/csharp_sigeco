@@ -168,7 +168,7 @@
             this.btnExportarExcel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnExportarExcel.Location = new System.Drawing.Point(613, 295);
             this.btnExportarExcel.Name = "btnExportarExcel";
-            this.btnExportarExcel.Size = new System.Drawing.Size(155, 38);
+            this.btnExportarExcel.Size = new System.Drawing.Size(170, 38);
             this.btnExportarExcel.TabIndex = 2;
             this.btnExportarExcel.Text = "   Exportar a Excel";
             this.btnExportarExcel.UseVisualStyleBackColor = false;

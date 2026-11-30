@@ -16,6 +16,7 @@ using System.IO;
 using CapaPresentacion.Reporte.Formulario_Pedido;
 //using iTextSharp.text.pdf;
 using iTextSharp.text;
+using System.Data.OleDb;
 
 
 namespace CapaPresentacion
@@ -42,6 +43,14 @@ namespace CapaPresentacion
             this.btnCargarUnidadMedida.FlatStyle = FlatStyle.Flat;
             this.btnCargarUnidadMedida.FlatAppearance.BorderColor = colorGrisBorde;
 
+            // Botón exportar a Excel
+            this.btnExportarPlantillaExcel.FlatStyle = FlatStyle.Flat;
+            this.btnExportarPlantillaExcel.FlatAppearance.BorderColor = colorGrisBorde;
+
+            // Botón Impñortar archivo excel
+            this.btnImportarExcel.FlatStyle = FlatStyle.Flat;
+            this.btnImportarExcel.FlatAppearance.BorderColor = colorGrisBorde;
+
             // Botón Quitar renglón
             this.btnQuitarRenglon.FlatStyle = FlatStyle.Flat;
             this.btnQuitarRenglon.FlatAppearance.BorderColor = colorGrisBorde;
@@ -61,12 +70,12 @@ namespace CapaPresentacion
         }
 
         private List<DVentas> lst = new List<DVentas>();
-        
+
         //metodo mostrar
         private void MostrarUnidadMedida()
         {
 
-           
+
             // Configurar la columna ComboBox
             /*DataGridViewComboBoxColumn comboBoxColumn = new DataGridViewComboBoxColumn();
             comboBoxColumn.DataSource = NUnidadMedida.Mostrar(); // Fuente de datos del ComboBox
@@ -85,7 +94,7 @@ namespace CapaPresentacion
             txtCantidad.Text = string.Empty;
             txtConcepto.Text = string.Empty;
             txtPrecioUnitario.Text = string.Empty;
-            
+
         }
         //metodo cargar unidad medida
         private void CargarUnidad_Medida()
@@ -117,8 +126,8 @@ namespace CapaPresentacion
                 this.txtPrecioUnitario.Focus();
                 return;
             }
-                        
-           
+
+
             // Validar que cmbSubrubro tenga algo seleccionado
             if (this.cmbSubrubro.SelectedIndex == -1 || string.IsNullOrWhiteSpace(this.cmbSubrubro.Text))
             {
@@ -276,7 +285,7 @@ namespace CapaPresentacion
         //Inicio metodo LlenarGrilla
         private void LlenarGrilla()
         {//inicio metodo llenar grilla
-            
+
             Decimal SumaSubTotal = 0; Decimal SumaTotal = 0; Decimal SumaIva = 0; decimal Subtotal = 0;
             dgvAgregarNotaPedido.Rows.Clear();
             //contador = lst.Count;
@@ -296,25 +305,25 @@ namespace CapaPresentacion
                 Subtotal = Convert.ToDecimal(lst[i].Precio_unitario) * Convert.ToDecimal(dgvAgregarNotaPedido.Rows[i].Cells[0].Value);
                 dgvAgregarNotaPedido.Rows[i].Cells[6].Value = Subtotal;
                 //SumaSubTotal += Convert.ToDecimal(dataVentas.Rows[i].Cells[4].Value);
-                
+
                 SumaSubTotal += Convert.ToDecimal(dgvAgregarNotaPedido.Rows[i].Cells[6].Value);
             }
-            
+
             limpiarcomandos();
             SumaTotal += SumaSubTotal;
             this.txtPrecioTotalEstimado.Text = Convert.ToString(Convert.ToDecimal(SumaTotal));
             //dgvAgregarNotaPedido.ClearSelection();
 
-     
 
 
 
-        //MessageBox.Show("Ingreso al metodo LlenarGrilla()");
+
+            //MessageBox.Show("Ingreso al metodo LlenarGrilla()");
         }//fin metodo llenar grilla
         private void FrmNotaPedido_Load(object sender, EventArgs e)
         {
             this.LlenarComboOrganismo();
-           
+
         }
 
         //metodos llenar combobox
@@ -605,7 +614,7 @@ namespace CapaPresentacion
 
         private void dgvAgregarNotaPedido_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            
+
         }
 
         private void btnQuitarRenglon_Click(object sender, EventArgs e)
@@ -645,7 +654,7 @@ namespace CapaPresentacion
 
         private void btnImprimirComprobante_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void cmbOrganismoPedido_SelectedIndexChanged(object sender, EventArgs e)
@@ -670,7 +679,7 @@ namespace CapaPresentacion
 
         private void cmbSector_SelectedIndexChanged(object sender, EventArgs e)
         {
-           
+
         }
 
         private void cmbRubro_SelectedIndexChanged(object sender, EventArgs e)
@@ -691,7 +700,236 @@ namespace CapaPresentacion
                 cmbSubrubro.DataSource = null;
             }
         }
+
+        private void btnExportarPlantillaExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog guardarDialogo = new SaveFileDialog();
+            guardarDialogo.Filter = "Libro de Excel (*.xlsx)|*.xlsx";
+            guardarDialogo.Title = "Guardar Plantilla Excel para Pedido";
+            guardarDialogo.FileName = $"Plantilla_Pedido_SIGECO_{DateTime.Now:yyyyMMdd}.xlsx";
+
+            if (guardarDialogo.ShowDialog() != DialogResult.OK)
+                return;
+
+            string rutaArchivo = guardarDialogo.FileName;
+
+            try
+            {
+                if (File.Exists(rutaArchivo))
+                    File.Delete(rutaArchivo);
+
+                string cadenaConexion = $"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={rutaArchivo};Extended Properties='Excel 12.0 Xml;HDR=NO';";
+
+                using (OleDbConnection conn = new OleDbConnection(cadenaConexion))
+                {
+                    conn.Open();
+
+                    // Creamos la hoja [Pedido] con exactamente las 6 columnas (A a F)
+                    using (OleDbCommand cmdTabla = new OleDbCommand(
+                        "CREATE TABLE [Pedido] ([F1] VARCHAR(255), [F2] VARCHAR(255), [F3] VARCHAR(255), [F4] VARCHAR(255), [F5] VARCHAR(255), [F6] VARCHAR(255))", conn))
+                    {
+                        cmdTabla.ExecuteNonQuery();
+                    }
+
+                    // Fila 1: Encabezados exactos (A: Cantidad, B: Medida, C: Concepto, D: Precio, E: Pedido, F: Extracto)
+                    using (OleDbCommand cmdEncabezados = new OleDbCommand(
+                        "INSERT INTO [Pedido] VALUES ('Cantidad', 'Medida', 'Concepto', 'Precio', 'Pedido', 'Extracto')", conn))
+                    {
+                        cmdEncabezados.ExecuteNonQuery();
+                    }
+
+                    // Fila 2: Ejemplo orientativo (E2 y F2 se completan una sola vez; de A a D se cargan todos los productos hacia abajo)
+                    using (OleDbCommand cmdEjemplo = new OleDbCommand(
+                        "INSERT INTO [Pedido] VALUES ('10', 'UNIDADES', 'EJEMPLO: RESMA DE PAPEL A4 X 500 HOJAS', '4500.00', 'EJEMPLO: COMPRA DE INSUMOS DE LIBRERIA', 'EJEMPLO: ENTREGAR EN DEPOSITO CENTRAL')", conn))
+                    {
+                        cmdEjemplo.ExecuteNonQuery();
+                    }
+                }
+
+                DialogResult abrir = MessageBox.Show(
+                    "Plantilla Excel (.xlsx) generada con éxito.\n\nEstructura:\n• Columnas A a D: Cantidad, Medida, Concepto y Precio (todos los productos hacia abajo).\n• Columnas E y F (Fila 2): Pedido y Extracto (se escriben una sola vez).\n\n¿Desea abrirla ahora?",
+                    "Plantilla Generada",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Information);
+
+                if (abrir == DialogResult.Yes)
+                {
+                    System.Diagnostics.Process.Start(rutaArchivo);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ocurrió un error al generar la plantilla Excel:\n" + ex.Message,
+                                "Error al Exportar Plantilla",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnImportarExcel_Click(object sender, EventArgs e)
+        {
+            if (this.cmbRubro.SelectedIndex == -1 || this.cmbSubrubro.SelectedIndex == -1 || this.cmbSubrubro.SelectedValue == null)
+            {
+                MessageBox.Show("Antes de importar el archivo Excel, seleccione el Rubro y el Subrubro correspondientes al pedido.",
+                                "Rubro y Subrubro Requeridos",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.cmbRubro.Focus();
+                return;
+            }
+
+            OpenFileDialog abrirDialogo = new OpenFileDialog();
+            abrirDialogo.Filter = "Archivos de Excel (*.xlsx;*.xls)|*.xlsx;*.xls";
+            abrirDialogo.Title = "Seleccionar Archivo Excel de Pedido";
+
+            if (abrirDialogo.ShowDialog() != DialogResult.OK)
+                return;
+
+            string rutaArchivo = abrirDialogo.FileName;
+            string extension = Path.GetExtension(rutaArchivo).ToLower();
+
+            string cadenaConexion = extension == ".xlsx"
+                ? $"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={rutaArchivo};Extended Properties='Excel 12.0 Xml;HDR=NO;IMEX=1';"
+                : $"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={rutaArchivo};Extended Properties='Excel 8.0;HDR=NO;IMEX=1';";
+
+            try
+            {
+                DataTable dtExcel = new DataTable();
+
+                using (OleDbConnection conn = new OleDbConnection(cadenaConexion))
+                {
+                    conn.Open();
+
+                    DataTable dtEsquema = conn.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
+                    if (dtEsquema == null || dtEsquema.Rows.Count == 0)
+                    {
+                        MessageBox.Show("El archivo Excel no contiene hojas válidas.", "Archivo Vacío", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    DataRow primeraHojaRow = dtEsquema.Rows[0];
+                    string nombreHoja = primeraHojaRow["TABLE_NAME"].ToString();
+
+                    using (OleDbDataAdapter da = new OleDbDataAdapter($"SELECT * FROM [{nombreHoja}]", conn))
+                    {
+                        da.Fill(dtExcel);
+                    }
+                }
+
+                if (dtExcel.Rows.Count == 0 || dtExcel.Columns.Count < 4)
+                {
+                    MessageBox.Show("El archivo Excel no tiene datos suficientes (se requieren al menos 4 columnas: Cantidad, Medida, Concepto y Precio).",
+                                    "Formato Inválido",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int rubroId = Convert.ToInt32(this.cmbRubro.SelectedValue);
+                string rubroTexto = this.cmbRubro.Text;
+                int subrubroId = Convert.ToInt32(this.cmbSubrubro.SelectedValue);
+                string subrubroTexto = this.cmbSubrubro.Text;
+
+                bool pedidoCargado = false;
+                bool extractoCargado = false;
+                int filasImportadas = 0;
+
+                // Recorremos TODAS las filas (desde índice 0, saltando automáticamente si la fila 0 dice "Cantidad")
+                for (int i = 0; i < dtExcel.Rows.Count; i++)
+                {
+                    object[] celdas = dtExcel.Rows[i].ItemArray;
+
+                    string colA = celdas.Length > 0 && celdas.GetValue(0) != null ? celdas.GetValue(0).ToString().Trim() : "";
+                    string colB = celdas.Length > 1 && celdas.GetValue(1) != null ? celdas.GetValue(1).ToString().Trim() : "";
+                    string colC = celdas.Length > 2 && celdas.GetValue(2) != null ? celdas.GetValue(2).ToString().Trim() : "";
+                    string colD = celdas.Length > 3 && celdas.GetValue(3) != null ? celdas.GetValue(3).ToString().Trim() : "";
+                    string colE = celdas.Length > 4 && celdas.GetValue(4) != null ? celdas.GetValue(4).ToString().Trim() : "";
+                    string colF = celdas.Length > 5 && celdas.GetValue(5) != null ? celdas.GetValue(5).ToString().Trim() : "";
+
+                    // Si es la fila de encabezados ("Cantidad" / "Concepto"), la saltamos
+                    if (colA.Equals("Cantidad", StringComparison.OrdinalIgnoreCase) ||
+                        colC.Equals("Concepto", StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    // 1. Columna E -> Pedido (se lee UNA SOLA VEZ de la primera celda con texto)
+                    if (!pedidoCargado && !string.IsNullOrWhiteSpace(colE) &&
+                        !colE.StartsWith("EJEMPLO:", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.txtPedido.Text = colE;
+                        pedidoCargado = true;
+                    }
+
+                    // 2. Columna F -> Extracto / Observaciones (se lee UNA SOLA VEZ de la primera celda con texto)
+                    if (!extractoCargado && !string.IsNullOrWhiteSpace(colF) &&
+                        !colF.StartsWith("EJEMPLO:", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.txtObservaciones.Text = colF;
+                        extractoCargado = true;
+                    }
+
+                    // 3. Columnas A, B, C, D -> Datos del producto
+                    if (string.IsNullOrWhiteSpace(colC) ||
+                        colC.StartsWith("EJEMPLO:", StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    string cantStr = colA.Replace(",", ".");
+                    if (!decimal.TryParse(cantStr, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal cantDecimal) || cantDecimal <= 0)
+                        continue;
+
+                    int cantidad = Convert.ToInt32(Math.Round(cantDecimal));
+
+                    string precioStr = colD.Replace("$", "").Replace(" ", "");
+                    if (precioStr.Contains(",") && !precioStr.Contains("."))
+                        precioStr = precioStr.Replace(",", ".");
+                    else if (precioStr.Contains(",") && precioStr.Contains("."))
+                        precioStr = precioStr.Replace(".", "").Replace(",", ".");
+
+                    if (!decimal.TryParse(precioStr, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal precioUnitario))
+                        precioUnitario = 0;
+
+                    string unidadTexto = string.IsNullOrWhiteSpace(colB) ? "UNIDADES" : colB.ToUpper();
+
+                    DVentas Ventas = new DVentas();
+                    Ventas.Cantidad = cantidad;
+                    Ventas.Unidad = unidadTexto;
+                    Ventas.Concepto = colC;
+                    Ventas.Precio_unitario = precioUnitario;
+                    Ventas.Rubro = rubroTexto;
+                    Ventas.Rubro_id = rubroId;
+                    Ventas.Subrubro = subrubroTexto;
+                    Ventas.Subrubro_id = subrubroId;
+                    Ventas.Subtotal = precioUnitario * cantidad;
+
+                    lst.Add(Ventas);
+                    filasImportadas++;
+                }
+
+                if (filasImportadas == 0)
+                {
+                    MessageBox.Show("No se encontraron productos válidos para importar.\nVerifique que haya completado Cantidad, Medida, Concepto y Precio.",
+                                    "Sin Ítems Válidos",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information);
+                    return;
+                }
+
+                LlenarGrilla();
+
+                MessageBox.Show($"¡Importación exitosa!\nSe cargaron {filasImportadas} productos en la grilla junto con el Pedido y Extracto.",
+                                "Importación Completada",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ocurrió un error al importar el archivo Excel:\n" + ex.Message,
+                                "Error al Importar Excel",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
+        }
+
     }
-    
+
 }
 

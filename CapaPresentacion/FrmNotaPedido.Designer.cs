@@ -78,6 +78,8 @@
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
+            this.btnExportarPlantillaExcel = new System.Windows.Forms.Button();
+            this.btnImportarExcel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAgregarNotaPedido)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -250,7 +252,7 @@
             this.btnRegistrarPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRegistrarPedido.Image = ((System.Drawing.Image)(resources.GetObject("btnRegistrarPedido.Image")));
             this.btnRegistrarPedido.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarPedido.Location = new System.Drawing.Point(638, 707);
+            this.btnRegistrarPedido.Location = new System.Drawing.Point(617, 707);
             this.btnRegistrarPedido.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.btnRegistrarPedido.Name = "btnRegistrarPedido";
             this.btnRegistrarPedido.Size = new System.Drawing.Size(215, 37);
@@ -562,11 +564,33 @@
             this.barraTituloRibbon1.Size = new System.Drawing.Size(1590, 58);
             this.barraTituloRibbon1.TabIndex = 39;
             // 
+            // btnExportarPlantillaExcel
+            // 
+            this.btnExportarPlantillaExcel.Location = new System.Drawing.Point(1088, 654);
+            this.btnExportarPlantillaExcel.Name = "btnExportarPlantillaExcel";
+            this.btnExportarPlantillaExcel.Size = new System.Drawing.Size(244, 35);
+            this.btnExportarPlantillaExcel.TabIndex = 40;
+            this.btnExportarPlantillaExcel.Text = "Descargar Plantilla Excel";
+            this.btnExportarPlantillaExcel.UseVisualStyleBackColor = true;
+            this.btnExportarPlantillaExcel.Click += new System.EventHandler(this.btnExportarPlantillaExcel_Click);
+            // 
+            // btnImportarExcel
+            // 
+            this.btnImportarExcel.Location = new System.Drawing.Point(1338, 654);
+            this.btnImportarExcel.Name = "btnImportarExcel";
+            this.btnImportarExcel.Size = new System.Drawing.Size(244, 35);
+            this.btnImportarExcel.TabIndex = 41;
+            this.btnImportarExcel.Text = "Importar desde Excel";
+            this.btnImportarExcel.UseVisualStyleBackColor = true;
+            this.btnImportarExcel.Click += new System.EventHandler(this.btnImportarExcel_Click);
+            // 
             // FrmNotaPedido
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1590, 770);
+            this.Controls.Add(this.btnImportarExcel);
+            this.Controls.Add(this.btnExportarPlantillaExcel);
             this.Controls.Add(this.barraTituloRibbon1);
             this.Controls.Add(this.label15);
             this.Controls.Add(this.label14);
@@ -669,5 +693,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column8;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
         private BarraTituloRibbon barraTituloRibbon1;
+        private System.Windows.Forms.Button btnExportarPlantillaExcel;
+        private System.Windows.Forms.Button btnImportarExcel;
     }
 }

@@ -265,7 +265,8 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
             string sectorOrigen = "";
             string sectorDestino = "";
             string numTransaccion = "0";
-            string extracto = ""; // <-- Agregamos esta variable
+            string extracto = "";
+
             if (pedidox.Rows.Count > 0)
             {
                 DataRow row = pedidox.Rows[0];
@@ -273,23 +274,27 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
                 sectorDestino = row["Sector_destino"].ToString();
                 sectorOrigen = row["Sectores_internos"].ToString();
                 caracterPedido = row["Caracter_pedido"].ToString();
-                extracto = row["Extracto"].ToString(); // <-- 2. Lee el dato desde la consulta
+                extracto = row["Extracto"].ToString();
             }
-            // Abrimos cuadro de diálogo para que el usuario elija dónde guardar el Excel
+
             SaveFileDialog guardarDialogo = new SaveFileDialog();
-            guardarDialogo.Filter = "Archivo de Excel (.xls)|.xls";
+            guardarDialogo.Filter = "Archivo de Excel (*.xls)|*.xls";
             guardarDialogo.Title = "Exportar Nota de Pedido a Excel";
             guardarDialogo.FileName = $"Nota_Pedido_{numTransaccion}_{DateTime.Now:yyyyMMdd}.xls";
+
             if (guardarDialogo.ShowDialog() != DialogResult.OK)
                 return;
+
             CultureInfo cultura = new CultureInfo("es-ES");
             string fechaCompleta = "Salta, " + DateTime.Now.ToString("d 'de' MMMM 'de' yyyy", cultura);
             decimal precioEstimado = 0;
+
             StringBuilder sb = new StringBuilder();
+
             // Estructura HTML nativa para Microsoft Excel con estilos idénticos a tu PDF
-            sb.AppendLine("");
-            sb.AppendLine("");
-            sb.AppendLine("");
+            sb.AppendLine("<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:x='urn:schemas-microsoft-com:office:excel' xmlns='http://w3.org'>");
+            sb.AppendLine("<head><meta charset='utf-8'>");
+            sb.AppendLine("<style>");
             sb.AppendLine("body { font-family: 'Times New Roman', serif; font-size: 12pt; }");
             sb.AppendLine(".membrete { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; text-align: center; }");
             sb.AppendLine(".fecha { text-align: right; font-size: 11pt; }");
@@ -298,32 +303,40 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
             sb.AppendLine(".tabla-detalles th, .tabla-detalles td { border: 1px solid #000000; padding: 6px; }");
             sb.AppendLine(".tabla-detalles th { background-color: #E8ECEF; font-weight: bold; text-align: center; }");
             sb.AppendLine(".num { text-align: center; }");
-            //sb.AppendLine(".moneda { text-align: right; mso-number-format:'"$"#,##0.00'; }");
             sb.AppendLine(".moneda { text-align: right; mso-number-format:'\"$\"#,##0.00'; }");
             sb.AppendLine(".pie-izq { text-align: left; vertical-align: top; border: none; }");
             sb.AppendLine(".pie-der { text-align: right; vertical-align: top; font-weight: bold; border: none; }");
-            sb.AppendLine("");
-            // 1. Membrete Institucional (Columna A y B combinadas a la izquierda)
-            sb.AppendLine("");
-            sb.AppendLine("SERVICIO PENITENCIARIO DE LAPROVINCIA DE SALTA");
-            sb.AppendLine("");
-            // 2. Fecha alineada a la derecha
-            sb.AppendLine($"{fechaCompleta}");
-            sb.AppendLine("");
-            sb.AppendLine("");
-            // 3. Título centrado "Nota de Pedido"
-            sb.AppendLine("Nota de Pedido");
-            sb.AppendLine("");
-            sb.AppendLine("");
-            // 4. Tabla Principal de 5 Columnas (idéntica al PDF)
-            sb.AppendLine("");
-            sb.AppendLine("");
-            sb.AppendLine("Renglón");
-            sb.AppendLine("Cantidad");
-            sb.AppendLine("Concepto");
-            sb.AppendLine("Precio Unitario");
-            sb.AppendLine("Subtotal");
-            sb.AppendLine("");
+            sb.AppendLine("</style>");
+            sb.AppendLine("</head><body>");
+
+            // 1. Membrete Institucional y Fecha
+            sb.AppendLine("<table style='width:100%; border:none;'>");
+            sb.AppendLine("<tr>");
+            sb.AppendLine("<td colspan='2' class='membrete'>SERVICIO PENITENCIARIO DE LA<br>PROVINCIA DE SALTA</td>");
+            sb.AppendLine($"<td colspan='3' class='fecha'>{fechaCompleta}</td>");
+            sb.AppendLine("</tr>");
+            sb.AppendLine("<tr><td colspan='5'>&nbsp;</td></tr>");
+
+            // 2. Título centrado "Nota de Pedido"
+            sb.AppendLine("<tr>");
+            sb.AppendLine("<td colspan='5' class='titulo'>Nota de Pedido</td>");
+            sb.AppendLine("</tr>");
+            sb.AppendLine("<tr><td colspan='5'>&nbsp;</td></tr>");
+            sb.AppendLine("</table>");
+
+            // 3. Tabla Principal de 5 Columnas
+            sb.AppendLine("<table class='tabla-detalles'>");
+            sb.AppendLine("<thead>");
+            sb.AppendLine("<tr>");
+            sb.AppendLine("<th style='width:60px;'>Renglón</th>");
+            sb.AppendLine("<th style='width:70px;'>Cantidad</th>");
+            sb.AppendLine("<th style='width:380px;'>Concepto</th>");
+            sb.AppendLine("<th style='width:120px;'>Precio Unitario</th>");
+            sb.AppendLine("<th style='width:120px;'>Subtotal</th>");
+            sb.AppendLine("</tr>");
+            sb.AppendLine("</thead>");
+            sb.AppendLine("<tbody>");
+
             foreach (DataRow fila in dDetallexPedido.Rows)
             {
                 int renglon = Convert.ToInt32(fila["renglon"]);
@@ -332,37 +345,40 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
                 decimal precioUnitario = Convert.ToDecimal(fila["precio"]);
                 decimal totalFila = cantidad * precioUnitario;
                 precioEstimado += totalFila;
-                sb.AppendLine("");
-                sb.AppendLine($"{renglon}");
-                sb.AppendLine($"{cantidad}");
-                sb.AppendLine($"{concepto}");
-                sb.AppendLine($"{precioUnitario.ToString("F2", CultureInfo.InvariantCulture)}");
-                sb.AppendLine($"{totalFila.ToString("F2", CultureInfo.InvariantCulture)}");
-                sb.AppendLine("");
+
+                sb.AppendLine("<tr>");
+                sb.AppendLine($"<td class='num'>{renglon}</td>");
+                sb.AppendLine($"<td class='num'>{cantidad}</td>");
+                sb.AppendLine($"<td>{concepto}</td>");
+                sb.AppendLine($"<td class='moneda'>{precioUnitario.ToString("F2", CultureInfo.InvariantCulture)}</td>");
+                sb.AppendLine($"<td class='moneda'>{totalFila.ToString("F2", CultureInfo.InvariantCulture)}</td>");
+                sb.AppendLine("</tr>");
             }
-            sb.AppendLine("");
-            // 5. Bloque Inferior de Datos (Carácter, Origen, Destino, Total Estimado y Extracto)
-            sb.AppendLine("");
-            sb.AppendLine("");
-            sb.AppendLine($"Carácter de la Compra: {caracterPedido}");
-            sb.AppendLine($"Origen del Pedido: {sectorOrigen}");
-            sb.AppendLine($"Destino: {sectorDestino}");
-            sb.AppendLine($"Precio Total Estimado: $ {precioEstimado.ToString("N2")}");
-            sb.AppendLine("");
-            // =========================================================================
-            // NUEVO: Extracto al pie del Excel (igual que en el PDF)
-            // =========================================================================
+
+            sb.AppendLine("</tbody>");
+            sb.AppendLine("</table>");
+            sb.AppendLine("<br>");
+
+            // 4. Bloque Inferior de Datos (Carácter, Origen, Destino, Total Estimado y Extracto)
+            sb.AppendLine("<table style='width:100%; border:none;'>");
+            sb.AppendLine("<tr>");
+            sb.AppendLine($"<td colspan='3' class='pie-izq'><b>Carácter de la Compra:</b> {caracterPedido}<br><b>Origen del Pedido:</b> {sectorOrigen}<br><b>Destino:</b> {sectorDestino}</td>");
+            sb.AppendLine($"<td colspan='2' class='pie-der'>Precio Total Estimado: $ {precioEstimado.ToString("N2")}</td>");
+            sb.AppendLine("</tr>");
+
             if (!string.IsNullOrWhiteSpace(extracto))
             {
-                sb.AppendLine("");
-                sb.AppendLine($"Extracto: {extracto}");
+                sb.AppendLine("<tr><td colspan='5'>&nbsp;</td></tr>");
+                sb.AppendLine("<tr>");
+                sb.AppendLine($"<td colspan='5' class='pie-izq'><b>Extracto:</b> {extracto}</td>");
+                sb.AppendLine("</tr>");
             }
-            // =========================================================================
-            sb.AppendLine("");
-            sb.AppendLine("");
+
+            sb.AppendLine("</table>");
+            sb.AppendLine("</body></html>");
+
             try
             {
-                // Guardamos con UTF8 con BOM para que Excel reconozca acentos y la letra ñ perfectamente
                 File.WriteAllText(guardarDialogo.FileName, sb.ToString(), new UTF8Encoding(true));
                 DialogResult abrir = MessageBox.Show("Archivo Excel generado con éxito.\n¿Desea abrirlo ahora?", "Exportación Completada", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 if (abrir == DialogResult.Yes)
@@ -373,10 +389,11 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
             catch (IOException)
             {
                 MessageBox.Show("No se pudo sobrescribir el archivo porque ya lo tiene abierto en Excel.\nPor favor, cierre la ventana de Excel e inténtelo nuevamente.",
-                "Archivo en uso",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning);
+                                "Archivo en uso",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
             }
         }
+
     }
 }
