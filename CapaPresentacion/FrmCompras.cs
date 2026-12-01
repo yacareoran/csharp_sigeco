@@ -12,6 +12,8 @@ namespace CapaPresentacion
 {
     public partial class FrmCompras : Form
     {
+        private Form formularioActivo = null;
+
         public FrmCompras()
         {
             InitializeComponent();
@@ -19,57 +21,59 @@ namespace CapaPresentacion
             this.barraTituloRibbon1.MostrarMaximizar = false;
         }
 
-        private void btnNotasPedido_Click(object sender, EventArgs e)
-        {
-            if (panel2.Visible == true)
-            {
-                panel2.Visible = false;
-                btnIngresarNotasPedido.Visible = false;
-                btnModificarNotaPedido.Visible = false;
-                btnSeguimientoPedidos.Visible = false;
-                btnNotasIngresadasModulo.Visible = false;
-                btnModificarEncabezadoNotaPedido.Visible = false;
-                btnGenerarExpediente.Visible = false;
-            }
-            else 
-            { 
-                panel2.Visible = true;
-                btnIngresarNotasPedido.Visible = true;
-                btnModificarNotaPedido.Visible = true;
-                btnSeguimientoPedidos.Visible = true;
-                btnNotasIngresadasModulo.Visible = true;
-                btnModificarEncabezadoNotaPedido.Visible = true;
-                btnGenerarExpediente.Visible = true;
-            }
-        }
-
         private void FrmCompras_Load(object sender, EventArgs e)
         {
+            // Dejamos la barra horizontal y todos los botones siempre visibles
+            panel2.Visible = true;
+            btnIngresarNotasPedido.Visible = true;
+            btnModificarNotaPedido.Visible = true;
+            btnSeguimientoPedidos.Visible = true;
+            btnNotasIngresadasModulo.Visible = true;
+            btnModificarEncabezadoNotaPedido.Visible = true;
+            btnSeguimientoExpedientes.Visible = true;
+            btnGenerarExpediente.Visible = true;
+        }
 
+        // Método central para abrir cualquier formulario hijo dentro de panelContenedor sin encimar ventanas
+        private void AbrirFormularioEnPanel(Form formularioHijo)
+        {
+            if (formularioActivo != null)
+            {
+                formularioActivo.Close();
+            }
+
+            formularioActivo = formularioHijo;
+            formularioHijo.TopLevel = false;
+            formularioHijo.FormBorderStyle = FormBorderStyle.None;
+            formularioHijo.Dock = DockStyle.Fill;
+
+            this.panelContenedor.Controls.Clear();
+            this.panelContenedor.Controls.Add(formularioHijo);
+            this.panelContenedor.Tag = formularioHijo;
+            formularioHijo.BringToFront();
+            formularioHijo.Show();
         }
 
         private void btnNotasIngresadasModulo_Click(object sender, EventArgs e)
         {
             FrmComprasNotaPedido notaPedido = new FrmComprasNotaPedido();
-            notaPedido.Show();
+            AbrirFormularioEnPanel(notaPedido);
         }
 
         private void btnModificarEncabezadoNotaPedido_Click(object sender, EventArgs e)
         {
             FrmModificarEncabezadoNotaPedido modificarEncabezadoNotaPedido = new FrmModificarEncabezadoNotaPedido();
-            modificarEncabezadoNotaPedido.Show();
+            AbrirFormularioEnPanel(modificarEncabezadoNotaPedido);
         }
 
         private void btnModificarNotaPedido_Click(object sender, EventArgs e)
         {
             FrmAsignarNumeroNota asignarNumeroNota = new FrmAsignarNumeroNota();
-            asignarNumeroNota.Show();
-
+            AbrirFormularioEnPanel(asignarNumeroNota);
         }
 
         private void btnIngresarNotasPedido_Click(object sender, EventArgs e)
         {
-            //FrmNotaPedidoCompras notaPedido = new FrmNotaPedidoCompras();
             FrmNotaPedido notaPedido = new FrmNotaPedido();
             notaPedido.Text = "Formulario agregar de pedido División Compras Dir. Administración";
             notaPedido.txtUsuario.Text = this.txtUsuario.Text;
@@ -77,14 +81,13 @@ namespace CapaPresentacion
             notaPedido.txtLegajo.Text = this.txtLegajoUsuario.Text;
             notaPedido.txtOrigen.Text = this.txtSector.Text;
             notaPedido.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text;
-            notaPedido.Show();
+            AbrirFormularioEnPanel(notaPedido);
         }
 
         private void btnModificarPedidoCompras_Click(object sender, EventArgs e)
         {
-            //MessageBox.Show("Revisar que muestra este boton");
             FrmEditarNotaPedidoCompras modificarCompras = new FrmEditarNotaPedidoCompras();
-            modificarCompras.Show();
+            AbrirFormularioEnPanel(modificarCompras);
         }
 
         private void btnSeguimientoPedidos_Click(object sender, EventArgs e)
@@ -95,7 +98,7 @@ namespace CapaPresentacion
             seguimiento.txtLegajo.Text = this.txtLegajoUsuario.Text;
             seguimiento.txtOrigen.Text = this.txtSector.Text;
             seguimiento.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text;
-            seguimiento.Show();
+            AbrirFormularioEnPanel(seguimiento);
         }
 
         private void btnGenerarExpediente_Click(object sender, EventArgs e)
@@ -103,7 +106,13 @@ namespace CapaPresentacion
             FrmGenerarExpedientes generarExpedientes = new FrmGenerarExpedientes();
             generarExpedientes.txtUsuario.Text = this.txtUsuario.Text;
             generarExpedientes.txtIdUsuario.Text = this.txtIdUsuario.Text;
-            generarExpedientes.Show();
+            AbrirFormularioEnPanel(generarExpedientes);
+        }
+
+        private void btnSeguimientoExpedientes_Click(object sender, EventArgs e)
+        {
+            FrmSeguimientoExpedientes seguimientoExpediente = new FrmSeguimientoExpedientes();
+            AbrirFormularioEnPanel(seguimientoExpediente);
         }
     }
 }

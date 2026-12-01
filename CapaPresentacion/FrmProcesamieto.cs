@@ -58,7 +58,9 @@ namespace CapaPresentacion
             notaPedido.txtIdUsuario.Text = this.txtIdUsuario.Text;
             notaPedido.txtLegajo.Text = this.txtLegajoUsuario.Text;
             notaPedido.txtIdSectoresInternos.Text = this.txtIdSectoresInternos.Text;
-            notaPedido.Show();
+            this.Hide();
+            notaPedido.ShowDialog();
+            this.Show();
         }
 
         private void BuscarPedidoxFechas()
@@ -228,7 +230,9 @@ namespace CapaPresentacion
             editarPedido.dgvDetalles.DataSource = new BindingList<DDetalle>(datosfiltrados);
 
             editarPedido.dgvDetalles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            this.Hide();
             editarPedido.ShowDialog();
+            this.ShowDialog();
         }
 
         private void btnExportarExcel_Click(object sender, EventArgs e)
@@ -250,6 +254,11 @@ namespace CapaPresentacion
             // 4. Llamamos al exportador que acabamos de crear
             ReporteImprimirPedido.ExportarPedidoExcel(dtPedido, dtDetalle);
 
+        }
+
+        private void FrmProcesamieto_Load(object sender, EventArgs e)
+        {
+            EstiloGrilla.Aplicar(this.dgvBuscarPedidos);
         }
     }
 }

@@ -129,7 +129,7 @@ namespace CapaPresentacion
 
 
 
-
+                        principal.StartPosition = FormStartPosition.CenterScreen;
                         principal.Show();
                         this.Hide();
                     }

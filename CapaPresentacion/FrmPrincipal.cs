@@ -115,9 +115,11 @@ namespace CapaPresentacion
                     break;
             }
 
-
-
-            procesamieto.Show();
+            
+            procesamieto.StartPosition = FormStartPosition.CenterScreen;
+            this.Hide();
+            procesamieto.ShowDialog();
+            this.Show();
         }
 
         private void btnCompras_Click(object sender, EventArgs e)
@@ -128,7 +130,10 @@ namespace CapaPresentacion
             compras.txtIdUsuario.Text = this.txtIdUsuario.Text;
             compras.txtLegajoUsuario.Text = this.txtLegajoUsuario.Text;
             compras.txtSectoresInternos.Text = this.txtIdSectoresInternos.Text;
-            compras.Show();
+            compras.StartPosition = FormStartPosition.CenterScreen;
+            this.Hide();
+            compras.ShowDialog();
+            this.Show();
         }
 
         private void btnIntendencia_Click(object sender, EventArgs e)

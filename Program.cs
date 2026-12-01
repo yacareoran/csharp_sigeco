@@ -17,9 +17,9 @@ namespace SistCigeco
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmLogin());
+            FrmLogin login = new FrmLogin();
+            login.StartPosition = FormStartPosition.CenterScreen;
+            Application.Run(login);
         }
     }
 }
-
-

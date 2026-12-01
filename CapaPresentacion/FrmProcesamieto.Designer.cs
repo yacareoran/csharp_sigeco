@@ -286,6 +286,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "FrmProcesamieto";
             this.Text = "Formulario cargar pedidos Procesamiento de Datos";
+            this.Load += new System.EventHandler(this.FrmProcesamieto_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
