@@ -91,9 +91,10 @@
             this.panel2.Controls.Add(this.btnIngresarNotasPedido);
             this.panel2.Controls.Add(this.btnModificarNotaPedido);
             this.panel2.Controls.Add(this.btnSeguimientoPedidos);
-            this.panel2.Location = new System.Drawing.Point(62, 39);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1370, 28);
+            this.panel2.Size = new System.Drawing.Size(1627, 28);
             this.panel2.TabIndex = 5;
             this.panel2.Visible = false;
             // 
@@ -191,7 +192,7 @@
             // barraTituloRibbon1
             // 
             this.barraTituloRibbon1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 0);
+            this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 28);
             this.barraTituloRibbon1.Name = "barraTituloRibbon1";
             this.barraTituloRibbon1.Size = new System.Drawing.Size(1627, 58);
             this.barraTituloRibbon1.TabIndex = 17;
@@ -199,9 +200,9 @@
             // panelContenedor
             // 
             this.panelContenedor.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelContenedor.Location = new System.Drawing.Point(0, 58);
+            this.panelContenedor.Location = new System.Drawing.Point(0, 86);
             this.panelContenedor.Name = "panelContenedor";
-            this.panelContenedor.Size = new System.Drawing.Size(1627, 774);
+            this.panelContenedor.Size = new System.Drawing.Size(1627, 746);
             this.panelContenedor.TabIndex = 18;
             // 
             // FrmCompras

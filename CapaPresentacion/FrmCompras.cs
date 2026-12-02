@@ -32,44 +32,33 @@ namespace CapaPresentacion
             btnModificarEncabezadoNotaPedido.Visible = true;
             btnSeguimientoExpedientes.Visible = true;
             btnGenerarExpediente.Visible = true;
+            //para el estilo de botones en la barra lateral
+            EstiloRibbon.AplicarCinta(this.panel2, 32);
+            this.panel2.BringToFront();
+            this.panelContenedor.BringToFront();
+            PieDePagina.Aplicar(this, this.txtUsuario.Text);
+
         }
-
-        // Método central para abrir cualquier formulario hijo dentro de panelContenedor sin encimar ventanas
-        private void AbrirFormularioEnPanel(Form formularioHijo)
-        {
-            if (formularioActivo != null)
-            {
-                formularioActivo.Close();
-            }
-
-            formularioActivo = formularioHijo;
-            formularioHijo.TopLevel = false;
-            formularioHijo.FormBorderStyle = FormBorderStyle.None;
-            formularioHijo.Dock = DockStyle.Fill;
-
-            this.panelContenedor.Controls.Clear();
-            this.panelContenedor.Controls.Add(formularioHijo);
-            this.panelContenedor.Tag = formularioHijo;
-            formularioHijo.BringToFront();
-            formularioHijo.Show();
-        }
-
         private void btnNotasIngresadasModulo_Click(object sender, EventArgs e)
         {
+            EstiloRibbon.MarcarBotonActivo(this.panel2, this.btnIngresarNotasPedido);
             FrmComprasNotaPedido notaPedido = new FrmComprasNotaPedido();
-            AbrirFormularioEnPanel(notaPedido);
+            NavegadorPanel.Abrir(notaPedido, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
+           
         }
 
         private void btnModificarEncabezadoNotaPedido_Click(object sender, EventArgs e)
         {
             FrmModificarEncabezadoNotaPedido modificarEncabezadoNotaPedido = new FrmModificarEncabezadoNotaPedido();
-            AbrirFormularioEnPanel(modificarEncabezadoNotaPedido);
+            NavegadorPanel.Abrir(modificarEncabezadoNotaPedido, this.panelContenedor, ref formularioActivo);
         }
 
         private void btnModificarNotaPedido_Click(object sender, EventArgs e)
         {
             FrmAsignarNumeroNota asignarNumeroNota = new FrmAsignarNumeroNota();
-            AbrirFormularioEnPanel(asignarNumeroNota);
+            NavegadorPanel.Abrir(asignarNumeroNota, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnIngresarNotasPedido_Click(object sender, EventArgs e)
@@ -81,13 +70,15 @@ namespace CapaPresentacion
             notaPedido.txtLegajo.Text = this.txtLegajoUsuario.Text;
             notaPedido.txtOrigen.Text = this.txtSector.Text;
             notaPedido.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text;
-            AbrirFormularioEnPanel(notaPedido);
+            NavegadorPanel.Abrir(notaPedido, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnModificarPedidoCompras_Click(object sender, EventArgs e)
         {
             FrmEditarNotaPedidoCompras modificarCompras = new FrmEditarNotaPedidoCompras();
-            AbrirFormularioEnPanel(modificarCompras);
+            NavegadorPanel.Abrir(modificarCompras, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnSeguimientoPedidos_Click(object sender, EventArgs e)
@@ -98,7 +89,8 @@ namespace CapaPresentacion
             seguimiento.txtLegajo.Text = this.txtLegajoUsuario.Text;
             seguimiento.txtOrigen.Text = this.txtSector.Text;
             seguimiento.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text;
-            AbrirFormularioEnPanel(seguimiento);
+            NavegadorPanel.Abrir(seguimiento, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnGenerarExpediente_Click(object sender, EventArgs e)
@@ -106,13 +98,15 @@ namespace CapaPresentacion
             FrmGenerarExpedientes generarExpedientes = new FrmGenerarExpedientes();
             generarExpedientes.txtUsuario.Text = this.txtUsuario.Text;
             generarExpedientes.txtIdUsuario.Text = this.txtIdUsuario.Text;
-            AbrirFormularioEnPanel(generarExpedientes);
+            NavegadorPanel.Abrir(generarExpedientes, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnSeguimientoExpedientes_Click(object sender, EventArgs e)
         {
             FrmSeguimientoExpedientes seguimientoExpediente = new FrmSeguimientoExpedientes();
-            AbrirFormularioEnPanel(seguimientoExpediente);
+            NavegadorPanel.Abrir(seguimientoExpediente, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
     }
 }

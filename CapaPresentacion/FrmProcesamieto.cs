@@ -232,7 +232,7 @@ namespace CapaPresentacion
             editarPedido.dgvDetalles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             this.Hide();
             editarPedido.ShowDialog();
-            this.ShowDialog();
+            this.Show();
         }
 
         private void btnExportarExcel_Click(object sender, EventArgs e)

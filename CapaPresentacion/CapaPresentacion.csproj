@@ -64,6 +64,7 @@
     </Compile>
     <Compile Include="Class1.cs" />
     <Compile Include="EstiloGrilla.cs" />
+    <Compile Include="EstiloRibbon.cs" />
     <Compile Include="FrmAgregarRenglon.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -178,6 +179,8 @@
     <Compile Include="FrmUsuarios.Designer.cs">
       <DependentUpon>FrmUsuarios.cs</DependentUpon>
     </Compile>
+    <Compile Include="NavegadorPanel.cs" />
+    <Compile Include="PieDePagina.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
