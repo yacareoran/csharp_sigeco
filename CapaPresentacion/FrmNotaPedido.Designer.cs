@@ -102,10 +102,10 @@
             this.Column8,
             this.Column9});
             this.dgvAgregarNotaPedido.GridColor = System.Drawing.Color.Black;
-            this.dgvAgregarNotaPedido.Location = new System.Drawing.Point(25, 148);
+            this.dgvAgregarNotaPedido.Location = new System.Drawing.Point(25, 129);
             this.dgvAgregarNotaPedido.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.dgvAgregarNotaPedido.Name = "dgvAgregarNotaPedido";
-            this.dgvAgregarNotaPedido.Size = new System.Drawing.Size(1552, 403);
+            this.dgvAgregarNotaPedido.Size = new System.Drawing.Size(1552, 365);
             this.dgvAgregarNotaPedido.TabIndex = 1;
             this.dgvAgregarNotaPedido.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAgregarNotaPedido_CellContentClick);
             this.dgvAgregarNotaPedido.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAgregarNotaPedido_CellValueChanged);
@@ -165,7 +165,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(32, 556);
+            this.label2.Location = new System.Drawing.Point(32, 503);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(113, 19);
@@ -175,7 +175,7 @@
             // txtObservaciones
             // 
             this.txtObservaciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtObservaciones.Location = new System.Drawing.Point(35, 583);
+            this.txtObservaciones.Location = new System.Drawing.Point(35, 530);
             this.txtObservaciones.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtObservaciones.Multiline = true;
             this.txtObservaciones.Name = "txtObservaciones";
@@ -187,7 +187,7 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
             this.label3.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(245, 708);
+            this.label3.Location = new System.Drawing.Point(245, 653);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(60, 19);
@@ -196,7 +196,7 @@
             // 
             // txtOrigen
             // 
-            this.txtOrigen.Location = new System.Drawing.Point(304, 708);
+            this.txtOrigen.Location = new System.Drawing.Point(304, 653);
             this.txtOrigen.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtOrigen.Name = "txtOrigen";
             this.txtOrigen.Size = new System.Drawing.Size(238, 20);
@@ -227,7 +227,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(284, 626);
+            this.label5.Location = new System.Drawing.Point(284, 573);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(130, 19);
@@ -239,7 +239,7 @@
             this.cmbCaracterCompra.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCaracterCompra.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbCaracterCompra.FormattingEnabled = true;
-            this.cmbCaracterCompra.Location = new System.Drawing.Point(424, 625);
+            this.cmbCaracterCompra.Location = new System.Drawing.Point(424, 572);
             this.cmbCaracterCompra.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.cmbCaracterCompra.Name = "cmbCaracterCompra";
             this.cmbCaracterCompra.Size = new System.Drawing.Size(330, 23);
@@ -252,7 +252,7 @@
             this.btnRegistrarPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRegistrarPedido.Image = ((System.Drawing.Image)(resources.GetObject("btnRegistrarPedido.Image")));
             this.btnRegistrarPedido.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarPedido.Location = new System.Drawing.Point(617, 707);
+            this.btnRegistrarPedido.Location = new System.Drawing.Point(617, 652);
             this.btnRegistrarPedido.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.btnRegistrarPedido.Name = "btnRegistrarPedido";
             this.btnRegistrarPedido.Size = new System.Drawing.Size(215, 37);
@@ -290,7 +290,7 @@
             this.btnCargarUnidadMedida.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnCargarUnidadMedida.Image = ((System.Drawing.Image)(resources.GetObject("btnCargarUnidadMedida.Image")));
             this.btnCargarUnidadMedida.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCargarUnidadMedida.Location = new System.Drawing.Point(532, 92);
+            this.btnCargarUnidadMedida.Location = new System.Drawing.Point(532, 83);
             this.btnCargarUnidadMedida.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.btnCargarUnidadMedida.Name = "btnCargarUnidadMedida";
             this.btnCargarUnidadMedida.Size = new System.Drawing.Size(215, 35);
@@ -304,7 +304,7 @@
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
             this.label7.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(30, 708);
+            this.label7.Location = new System.Drawing.Point(30, 653);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(66, 19);
@@ -314,7 +314,7 @@
             // txtUsuario
             // 
             this.txtUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUsuario.Location = new System.Drawing.Point(95, 707);
+            this.txtUsuario.Location = new System.Drawing.Point(95, 652);
             this.txtUsuario.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtUsuario.Name = "txtUsuario";
             this.txtUsuario.Size = new System.Drawing.Size(147, 21);
@@ -324,7 +324,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(787, 554);
+            this.label8.Location = new System.Drawing.Point(787, 501);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(87, 19);
@@ -398,7 +398,7 @@
             // txtPedido
             // 
             this.txtPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPedido.Location = new System.Drawing.Point(279, 584);
+            this.txtPedido.Location = new System.Drawing.Point(279, 531);
             this.txtPedido.Name = "txtPedido";
             this.txtPedido.Size = new System.Drawing.Size(475, 21);
             this.txtPedido.TabIndex = 24;
@@ -407,7 +407,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(284, 556);
+            this.label12.Location = new System.Drawing.Point(284, 503);
             this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(59, 19);
@@ -420,7 +420,7 @@
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.txtPrecioTotalEstimado);
-            this.panel1.Location = new System.Drawing.Point(880, 697);
+            this.panel1.Location = new System.Drawing.Point(880, 642);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(547, 48);
             this.panel1.TabIndex = 26;
@@ -432,7 +432,7 @@
             this.panel2.Controls.Add(this.txtLegajo);
             this.panel2.Controls.Add(this.txtIdUsuario);
             this.panel2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.panel2.Location = new System.Drawing.Point(25, 697);
+            this.panel2.Location = new System.Drawing.Point(25, 642);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(566, 47);
             this.panel2.TabIndex = 27;
@@ -457,7 +457,7 @@
             this.btnQuitarRenglon.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnQuitarRenglon.Image = ((System.Drawing.Image)(resources.GetObject("btnQuitarRenglon.Image")));
             this.btnQuitarRenglon.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnQuitarRenglon.Location = new System.Drawing.Point(755, 92);
+            this.btnQuitarRenglon.Location = new System.Drawing.Point(755, 83);
             this.btnQuitarRenglon.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.btnQuitarRenglon.Name = "btnQuitarRenglon";
             this.btnQuitarRenglon.Size = new System.Drawing.Size(215, 35);
@@ -471,7 +471,7 @@
             this.cmbOrganismoPedido.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbOrganismoPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbOrganismoPedido.FormattingEnabled = true;
-            this.cmbOrganismoPedido.Location = new System.Drawing.Point(789, 582);
+            this.cmbOrganismoPedido.Location = new System.Drawing.Point(789, 529);
             this.cmbOrganismoPedido.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.cmbOrganismoPedido.Name = "cmbOrganismoPedido";
             this.cmbOrganismoPedido.Size = new System.Drawing.Size(247, 23);
@@ -482,7 +482,7 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(1083, 554);
+            this.label13.Location = new System.Drawing.Point(1083, 501);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(57, 19);
             this.label13.TabIndex = 30;
@@ -492,7 +492,7 @@
             // 
             this.cmbSector.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSector.FormattingEnabled = true;
-            this.cmbSector.Location = new System.Drawing.Point(1087, 582);
+            this.cmbSector.Location = new System.Drawing.Point(1087, 529);
             this.cmbSector.Name = "cmbSector";
             this.cmbSector.Size = new System.Drawing.Size(291, 21);
             this.cmbSector.TabIndex = 31;
@@ -500,21 +500,21 @@
             // 
             // txtIdSectoresInternos
             // 
-            this.txtIdSectoresInternos.Location = new System.Drawing.Point(1403, 581);
+            this.txtIdSectoresInternos.Location = new System.Drawing.Point(1403, 528);
             this.txtIdSectoresInternos.Name = "txtIdSectoresInternos";
             this.txtIdSectoresInternos.Size = new System.Drawing.Size(100, 20);
             this.txtIdSectoresInternos.TabIndex = 32;
             // 
             // txtSectores_id
             // 
-            this.txtSectores_id.Location = new System.Drawing.Point(1442, 709);
+            this.txtSectores_id.Location = new System.Drawing.Point(1442, 654);
             this.txtSectores_id.Name = "txtSectores_id";
             this.txtSectores_id.Size = new System.Drawing.Size(32, 20);
             this.txtSectores_id.TabIndex = 33;
             // 
             // txtOrganismos_id
             // 
-            this.txtOrganismos_id.Location = new System.Drawing.Point(1480, 709);
+            this.txtOrganismos_id.Location = new System.Drawing.Point(1480, 654);
             this.txtOrganismos_id.Name = "txtOrganismos_id";
             this.txtOrganismos_id.Size = new System.Drawing.Size(23, 20);
             this.txtOrganismos_id.TabIndex = 34;
@@ -523,7 +523,7 @@
             // 
             this.cmbRubro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbRubro.FormattingEnabled = true;
-            this.cmbRubro.Location = new System.Drawing.Point(791, 626);
+            this.cmbRubro.Location = new System.Drawing.Point(791, 573);
             this.cmbRubro.Name = "cmbRubro";
             this.cmbRubro.Size = new System.Drawing.Size(245, 21);
             this.cmbRubro.TabIndex = 35;
@@ -533,7 +533,7 @@
             // 
             this.cmbSubrubro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSubrubro.FormattingEnabled = true;
-            this.cmbSubrubro.Location = new System.Drawing.Point(1087, 625);
+            this.cmbSubrubro.Location = new System.Drawing.Point(1087, 572);
             this.cmbSubrubro.Name = "cmbSubrubro";
             this.cmbSubrubro.Size = new System.Drawing.Size(291, 21);
             this.cmbSubrubro.TabIndex = 36;
@@ -541,7 +541,7 @@
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(788, 608);
+            this.label14.Location = new System.Drawing.Point(788, 555);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(41, 13);
             this.label14.TabIndex = 37;
@@ -550,7 +550,7 @@
             // label15
             // 
             this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(1084, 609);
+            this.label15.Location = new System.Drawing.Point(1084, 556);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(58, 13);
             this.label15.TabIndex = 38;
@@ -566,7 +566,7 @@
             // 
             // btnExportarPlantillaExcel
             // 
-            this.btnExportarPlantillaExcel.Location = new System.Drawing.Point(1088, 654);
+            this.btnExportarPlantillaExcel.Location = new System.Drawing.Point(1088, 601);
             this.btnExportarPlantillaExcel.Name = "btnExportarPlantillaExcel";
             this.btnExportarPlantillaExcel.Size = new System.Drawing.Size(244, 35);
             this.btnExportarPlantillaExcel.TabIndex = 40;
@@ -576,7 +576,7 @@
             // 
             // btnImportarExcel
             // 
-            this.btnImportarExcel.Location = new System.Drawing.Point(1338, 654);
+            this.btnImportarExcel.Location = new System.Drawing.Point(1338, 601);
             this.btnImportarExcel.Name = "btnImportarExcel";
             this.btnImportarExcel.Size = new System.Drawing.Size(244, 35);
             this.btnImportarExcel.TabIndex = 41;
@@ -588,7 +588,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1590, 770);
+            this.ClientSize = new System.Drawing.Size(1590, 709);
             this.Controls.Add(this.btnImportarExcel);
             this.Controls.Add(this.btnExportarPlantillaExcel);
             this.Controls.Add(this.barraTituloRibbon1);

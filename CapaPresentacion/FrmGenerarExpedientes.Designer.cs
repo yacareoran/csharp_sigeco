@@ -41,11 +41,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.txtCaratula = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.comboBox5 = new System.Windows.Forms.ComboBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
             this.btnGenerarExpediente = new System.Windows.Forms.Button();
             this.lblExpedienteInterno = new System.Windows.Forms.Label();
             this.btnBuscarFechas = new System.Windows.Forms.Button();
@@ -187,7 +182,7 @@
             // 
             // txtCaratula
             // 
-            this.txtCaratula.Location = new System.Drawing.Point(39, 166);
+            this.txtCaratula.Location = new System.Drawing.Point(39, 157);
             this.txtCaratula.Multiline = true;
             this.txtCaratula.Name = "txtCaratula";
             this.txtCaratula.Size = new System.Drawing.Size(1230, 105);
@@ -197,60 +192,16 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(39, 142);
+            this.label3.Location = new System.Drawing.Point(39, 133);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(56, 15);
             this.label3.TabIndex = 6;
             this.label3.Text = "Caratula:";
             // 
-            // comboBox5
-            // 
-            this.comboBox5.FormattingEnabled = true;
-            this.comboBox5.Location = new System.Drawing.Point(993, 306);
-            this.comboBox5.Name = "comboBox5";
-            this.comboBox5.Size = new System.Drawing.Size(273, 21);
-            this.comboBox5.TabIndex = 10;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(993, 288);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(110, 15);
-            this.label6.TabIndex = 12;
-            this.label6.Text = "Estado del Pedido:";
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(39, 304);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(273, 20);
-            this.textBox2.TabIndex = 13;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(39, 283);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(149, 15);
-            this.label7.TabIndex = 14;
-            this.label7.Text = "Ingresar Número de Nota:";
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(327, 304);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(157, 23);
-            this.button1.TabIndex = 15;
-            this.button1.Text = "Seleccionar Nota Pedido";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
             // btnGenerarExpediente
             // 
             this.btnGenerarExpediente.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGenerarExpediente.Location = new System.Drawing.Point(39, 343);
+            this.btnGenerarExpediente.Location = new System.Drawing.Point(41, 276);
             this.btnGenerarExpediente.Name = "btnGenerarExpediente";
             this.btnGenerarExpediente.Size = new System.Drawing.Size(273, 43);
             this.btnGenerarExpediente.TabIndex = 16;
@@ -263,7 +214,7 @@
             this.lblExpedienteInterno.AutoSize = true;
             this.lblExpedienteInterno.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpedienteInterno.ForeColor = System.Drawing.Color.Green;
-            this.lblExpedienteInterno.Location = new System.Drawing.Point(323, 354);
+            this.lblExpedienteInterno.Location = new System.Drawing.Point(325, 287);
             this.lblExpedienteInterno.Name = "lblExpedienteInterno";
             this.lblExpedienteInterno.Size = new System.Drawing.Size(117, 24);
             this.lblExpedienteInterno.TabIndex = 17;
@@ -271,7 +222,7 @@
             // 
             // btnBuscarFechas
             // 
-            this.btnBuscarFechas.Location = new System.Drawing.Point(1101, 427);
+            this.btnBuscarFechas.Location = new System.Drawing.Point(1120, 360);
             this.btnBuscarFechas.Name = "btnBuscarFechas";
             this.btnBuscarFechas.Size = new System.Drawing.Size(75, 23);
             this.btnBuscarFechas.TabIndex = 26;
@@ -282,7 +233,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(917, 431);
+            this.label8.Location = new System.Drawing.Point(936, 364);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(70, 15);
             this.label8.TabIndex = 25;
@@ -292,7 +243,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(727, 431);
+            this.label9.Location = new System.Drawing.Point(746, 364);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(79, 15);
             this.label9.TabIndex = 24;
@@ -301,7 +252,7 @@
             // dtpHoraFinal
             // 
             this.dtpHoraFinal.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpHoraFinal.Location = new System.Drawing.Point(993, 428);
+            this.dtpHoraFinal.Location = new System.Drawing.Point(1012, 361);
             this.dtpHoraFinal.Name = "dtpHoraFinal";
             this.dtpHoraFinal.Size = new System.Drawing.Size(102, 20);
             this.dtpHoraFinal.TabIndex = 23;
@@ -309,14 +260,14 @@
             // dtpHoraInicial
             // 
             this.dtpHoraInicial.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpHoraInicial.Location = new System.Drawing.Point(812, 428);
+            this.dtpHoraInicial.Location = new System.Drawing.Point(831, 361);
             this.dtpHoraInicial.Name = "dtpHoraInicial";
             this.dtpHoraInicial.Size = new System.Drawing.Size(99, 20);
             this.dtpHoraInicial.TabIndex = 22;
             // 
             // btnBuscarNotaPedido
             // 
-            this.btnBuscarNotaPedido.Location = new System.Drawing.Point(206, 427);
+            this.btnBuscarNotaPedido.Location = new System.Drawing.Point(225, 360);
             this.btnBuscarNotaPedido.Name = "btnBuscarNotaPedido";
             this.btnBuscarNotaPedido.Size = new System.Drawing.Size(147, 23);
             this.btnBuscarNotaPedido.TabIndex = 20;
@@ -326,7 +277,7 @@
             // 
             // txtBuscarPedido
             // 
-            this.txtBuscarPedido.Location = new System.Drawing.Point(384, 428);
+            this.txtBuscarPedido.Location = new System.Drawing.Point(403, 361);
             this.txtBuscarPedido.Name = "txtBuscarPedido";
             this.txtBuscarPedido.Size = new System.Drawing.Size(330, 20);
             this.txtBuscarPedido.TabIndex = 19;
@@ -334,7 +285,7 @@
             // 
             // txtBuscarNotaPedido
             // 
-            this.txtBuscarNotaPedido.Location = new System.Drawing.Point(23, 427);
+            this.txtBuscarNotaPedido.Location = new System.Drawing.Point(42, 360);
             this.txtBuscarNotaPedido.Name = "txtBuscarNotaPedido";
             this.txtBuscarNotaPedido.Size = new System.Drawing.Size(180, 20);
             this.txtBuscarNotaPedido.TabIndex = 18;
@@ -343,7 +294,7 @@
             // dgvPedidos
             // 
             this.dgvPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvPedidos.Location = new System.Drawing.Point(23, 479);
+            this.dgvPedidos.Location = new System.Drawing.Point(23, 396);
             this.dgvPedidos.Name = "dgvPedidos";
             this.dgvPedidos.Size = new System.Drawing.Size(600, 261);
             this.dgvPedidos.TabIndex = 27;
@@ -357,7 +308,7 @@
             this.Column1,
             this.Column2,
             this.Column3});
-            this.dgvPedidoExpedientes.Location = new System.Drawing.Point(643, 479);
+            this.dgvPedidoExpedientes.Location = new System.Drawing.Point(643, 396);
             this.dgvPedidoExpedientes.Name = "dgvPedidoExpedientes";
             this.dgvPedidoExpedientes.Size = new System.Drawing.Size(655, 261);
             this.dgvPedidoExpedientes.TabIndex = 28;
@@ -382,7 +333,7 @@
             // 
             // btnGuardarExpediente
             // 
-            this.btnGuardarExpediente.Location = new System.Drawing.Point(528, 763);
+            this.btnGuardarExpediente.Location = new System.Drawing.Point(528, 672);
             this.btnGuardarExpediente.Name = "btnGuardarExpediente";
             this.btnGuardarExpediente.Size = new System.Drawing.Size(225, 23);
             this.btnGuardarExpediente.TabIndex = 29;
@@ -395,7 +346,7 @@
             this.lblMontoTotal.AutoSize = true;
             this.lblMontoTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMontoTotal.ForeColor = System.Drawing.Color.Green;
-            this.lblMontoTotal.Location = new System.Drawing.Point(992, 348);
+            this.lblMontoTotal.Location = new System.Drawing.Point(994, 281);
             this.lblMontoTotal.Name = "lblMontoTotal";
             this.lblMontoTotal.Size = new System.Drawing.Size(85, 24);
             this.lblMontoTotal.TabIndex = 30;
@@ -405,7 +356,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(849, 354);
+            this.label12.Location = new System.Drawing.Point(851, 287);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(138, 15);
             this.label12.TabIndex = 31;
@@ -415,7 +366,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(849, 383);
+            this.label11.Location = new System.Drawing.Point(851, 316);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(140, 15);
             this.label11.TabIndex = 32;
@@ -426,7 +377,7 @@
             this.lblTotalGralAcumulado.AutoSize = true;
             this.lblTotalGralAcumulado.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalGralAcumulado.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblTotalGralAcumulado.Location = new System.Drawing.Point(995, 377);
+            this.lblTotalGralAcumulado.Location = new System.Drawing.Point(997, 310);
             this.lblTotalGralAcumulado.Name = "lblTotalGralAcumulado";
             this.lblTotalGralAcumulado.Size = new System.Drawing.Size(100, 24);
             this.lblTotalGralAcumulado.TabIndex = 33;
@@ -442,14 +393,14 @@
             // 
             // txtUsuario
             // 
-            this.txtUsuario.Location = new System.Drawing.Point(23, 763);
+            this.txtUsuario.Location = new System.Drawing.Point(23, 672);
             this.txtUsuario.Name = "txtUsuario";
             this.txtUsuario.Size = new System.Drawing.Size(100, 20);
             this.txtUsuario.TabIndex = 35;
             // 
             // txtIdUsuario
             // 
-            this.txtIdUsuario.Location = new System.Drawing.Point(129, 763);
+            this.txtIdUsuario.Location = new System.Drawing.Point(129, 672);
             this.txtIdUsuario.Name = "txtIdUsuario";
             this.txtIdUsuario.Size = new System.Drawing.Size(100, 20);
             this.txtIdUsuario.TabIndex = 36;
@@ -458,7 +409,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1330, 798);
+            this.ClientSize = new System.Drawing.Size(1330, 714);
             this.Controls.Add(this.txtIdUsuario);
             this.Controls.Add(this.txtUsuario);
             this.Controls.Add(this.barraTituloRibbon1);
@@ -479,11 +430,6 @@
             this.Controls.Add(this.txtBuscarNotaPedido);
             this.Controls.Add(this.lblExpedienteInterno);
             this.Controls.Add(this.btnGenerarExpediente);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.textBox2);
-            this.Controls.Add(this.label6);
-            this.Controls.Add(this.comboBox5);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.txtCaratula);
             this.Controls.Add(this.label1);
@@ -514,12 +460,7 @@
         private System.Windows.Forms.ComboBox cmbSectorDestino;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox cmbTipoContratacion;
-        private System.Windows.Forms.ComboBox comboBox5;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnGenerarExpediente;
         private System.Windows.Forms.Label lblExpedienteInterno;
         private System.Windows.Forms.Button btnBuscarFechas;

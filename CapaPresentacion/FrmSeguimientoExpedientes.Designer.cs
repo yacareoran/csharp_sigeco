@@ -35,6 +35,9 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtBuscarCaratula = new System.Windows.Forms.TextBox();
             this.dgvExpedientes = new System.Windows.Forms.DataGridView();
+            this.txtUsuario = new System.Windows.Forms.TextBox();
+            this.txtIdUsuario = new System.Windows.Forms.TextBox();
+            this.txtSector = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpedientes)).BeginInit();
             this.SuspendLayout();
             // 
@@ -95,11 +98,38 @@
             this.dgvExpedientes.Size = new System.Drawing.Size(1082, 150);
             this.dgvExpedientes.TabIndex = 6;
             // 
+            // txtUsuario
+            // 
+            this.txtUsuario.Location = new System.Drawing.Point(48, 559);
+            this.txtUsuario.Name = "txtUsuario";
+            this.txtUsuario.Size = new System.Drawing.Size(196, 20);
+            this.txtUsuario.TabIndex = 7;
+            this.txtUsuario.Visible = false;
+            // 
+            // txtIdUsuario
+            // 
+            this.txtIdUsuario.Location = new System.Drawing.Point(250, 559);
+            this.txtIdUsuario.Name = "txtIdUsuario";
+            this.txtIdUsuario.Size = new System.Drawing.Size(100, 20);
+            this.txtIdUsuario.TabIndex = 8;
+            this.txtIdUsuario.Visible = false;
+            // 
+            // txtSector
+            // 
+            this.txtSector.Location = new System.Drawing.Point(356, 559);
+            this.txtSector.Name = "txtSector";
+            this.txtSector.Size = new System.Drawing.Size(100, 20);
+            this.txtSector.TabIndex = 9;
+            this.txtSector.Visible = false;
+            // 
             // FrmSeguimientoExpedientes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1177, 622);
+            this.Controls.Add(this.txtSector);
+            this.Controls.Add(this.txtIdUsuario);
+            this.Controls.Add(this.txtUsuario);
             this.Controls.Add(this.dgvExpedientes);
             this.Controls.Add(this.txtBuscarCaratula);
             this.Controls.Add(this.label2);
@@ -126,5 +156,8 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtBuscarCaratula;
         private System.Windows.Forms.DataGridView dgvExpedientes;
+        public System.Windows.Forms.TextBox txtUsuario;
+        public System.Windows.Forms.TextBox txtIdUsuario;
+        public System.Windows.Forms.TextBox txtSector;
     }
 }

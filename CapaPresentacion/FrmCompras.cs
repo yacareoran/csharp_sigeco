@@ -107,6 +107,10 @@ namespace CapaPresentacion
             FrmSeguimientoExpedientes seguimientoExpediente = new FrmSeguimientoExpedientes();
             NavegadorPanel.Abrir(seguimientoExpediente, this.panelContenedor, ref formularioActivo);
             EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
+            seguimientoExpediente.txtUsuario.Text = this.txtUsuario.Text;
+            seguimientoExpediente.txtIdUsuario.Text = this.txtIdUsuario.Text;
+            seguimientoExpediente.txtSector.Text = this.txtSector.Text;
+
         }
     }
 }
