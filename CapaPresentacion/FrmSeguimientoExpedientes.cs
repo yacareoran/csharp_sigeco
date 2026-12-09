@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CapaNegocio;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,6 +13,7 @@ namespace CapaPresentacion
 {
     public partial class FrmSeguimientoExpedientes : Form
     {
+        private int idExpedienteSeleccionado = 0;
         public FrmSeguimientoExpedientes()
         {
             InitializeComponent();
@@ -32,14 +34,170 @@ namespace CapaPresentacion
             this.btnBuscarExpediente.FlatStyle = FlatStyle.Flat;
             this.btnBuscarExpediente.FlatAppearance.BorderColor = colorGrisBorde;
 
-            // Botón Caneclar
-            //this.btnCancelar.FlatStyle = FlatStyle.Flat;
-            //this.btnCancelar.FlatAppearance.BorderColor = colorGrisBorde;
+            this.LlenarComboSectoresInternos();
+            this.LlenarComboEstado();
         }
 
         private void FrmSeguimientoExpedientes_Load(object sender, EventArgs e)
         {
             EstiloGrilla.Aplicar(this.dgvExpedientes);
+            EstiloGrilla.Aplicar(this.dgvTrazabilidadExpedientes);
+            this.MostrarExpedientes();
+        }
+
+        private void LlenarComboSectoresInternos()
+        {
+            this.cmbSectoresInternos.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cmbSectoresInternos.DisplayMember = "sectores_internos";
+            this.cmbSectoresInternos.ValueMember = "id_sectores_internos";
+            this.cmbSectoresInternos.DataSource = NSectoresInternos.Mostrar();
+            this.cmbSectoresInternos.SelectedIndex = -1;
+        }
+
+        private void LlenarComboEstado()
+        {
+            this.cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cmbEstado.DisplayMember = "estado";
+            this.cmbEstado.ValueMember = "id_estado";
+            this.cmbEstado.DataSource = NEstado.Mostrar();
+            this.cmbEstado.SelectedIndex = -1;
+        }
+        private void btnBuscarExpediente_Click(object sender, EventArgs e)
+        {
+            string nro = this.txtBuscarExpedientes.Text.Trim();
+            this.dgvExpedientes.DataSource = NExpedientes.BuscarExpedientexNumero(nro);
+            OcultarColumnasExpedientes();
+        }
+
+        private void txtBuscarCaratula_TextChanged(object sender, EventArgs e)
+        {
+            string texto = this.txtBuscarCaratula.Text.Trim();
+            this.dgvExpedientes.DataSource = NExpedientes.BuscarExpedientexCaratula(texto);
+            OcultarColumnasExpedientes();
+        }
+
+        // Cargar todos los expedientes al abrir el formulario (en FrmSeguimientoExpedientes_Load)
+        private void MostrarExpedientes()
+        {
+            this.dgvExpedientes.DataSource = NExpedientes.BuscarExpedientexCaratula("");
+            OcultarColumnasExpedientes();
+        }
+
+        private void OcultarColumnasExpedientes()
+        {
+            if (this.dgvExpedientes.Columns.Contains("id_expediente"))
+            {
+                this.dgvExpedientes.Columns["id_expediente"].Visible = false;
+            }
+        }
+        
+        // 1. Al hacer clic en cualquier fila de dgvExpedientes, cargamos al instante su trazabilidad a la derecha 
+        private void dgvExpedientes_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+                if (e.RowIndex < 0 || this.dgvExpedientes.CurrentRow == null)
+                    return;
+
+                CargarExpedienteSeleccionado();
+        }
+        private void CargarExpedienteSeleccionado()
+        {
+            if (this.dgvExpedientes.CurrentRow == null) return;
+
+            object valorId = this.dgvExpedientes.CurrentRow.Cells["id_expediente"].Value;
+            if (valorId != null && int.TryParse(valorId.ToString(), out int idExp))
+            {
+                this.idExpedienteSeleccionado = idExp;
+                MostrarTrazabilidad(idExp);
+            }
+        }
+
+        private void MostrarTrazabilidad(int expedienteId)
+        {
+            this.dgvTrazabilidadExpedientes.DataSource = NExpedientes.MostrarTrazabilidadExpediente(expedienteId);
+
+            if (this.dgvTrazabilidadExpedientes.Columns.Contains("id_seguimiento"))
+            {
+                this.dgvTrazabilidadExpedientes.Columns["id_seguimiento"].Visible = false;
+            }
+        }
+
+        private void btnEnviarPase_Click(object sender, EventArgs e)
+        {
+            // Validaciones antes de guardar
+            if (this.idExpedienteSeleccionado <= 0)
+            {
+                MessageBox.Show("Seleccione primero un expediente de la grilla superior para registrar el pase.",
+                                "Expediente Requerido",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (this.cmbSectoresInternos.SelectedIndex == -1 || this.cmbSectoresInternos.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el Sector Destino al cual desea enviar el expediente.",
+                                "Sector Requerido",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.cmbSectoresInternos.Focus();
+                return;
+            }
+
+            if (this.cmbEstado.SelectedIndex == -1 || this.cmbEstado.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el Estado del Trámite.",
+                                "Estado Requerido",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.cmbEstado.Focus();
+                return;
+            }
+
+            if (!int.TryParse(this.txtIdUsuario.Text.Trim(), out int idUsuario) || idUsuario <= 0)
+            {
+                MessageBox.Show("No se pudo identificar el usuario de la sesión actual.",
+                                "Sesión Inválida",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                return;
+            }
+
+            int idSectorDestino = Convert.ToInt32(this.cmbSectoresInternos.SelectedValue);
+            int idEstado = Convert.ToInt32(this.cmbEstado.SelectedValue);
+            string sectorOrigenNombre = this.txtSector.Text.Trim();
+            string comentario = this.txtComentarioExpediente.Text.Trim();
+
+            string rpta = NExpedientes.InsertarSeguimientoExpediente(
+                this.idExpedienteSeleccionado,
+                idSectorDestino,
+                idEstado,
+                idUsuario,
+                sectorOrigenNombre,
+                comentario);
+
+            if (rpta.Equals("OK", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Pase de expediente registrado correctamente.",
+                                "Seguimiento SIGECO",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+
+                // Limpiamos los campos del pase y refrescamos tanto la trazabilidad como la grilla superior
+                this.txtComentarioExpediente.Clear();
+                this.cmbSectoresInternos.SelectedIndex = -1;
+                this.cmbEstado.SelectedIndex = -1;
+
+                MostrarTrazabilidad(this.idExpedienteSeleccionado);
+                MostrarExpedientes();
+            }
+            else
+            {
+                MessageBox.Show("No se pudo registrar el pase:\n" + rpta,
+                                "Error al Registrar Pase",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
+
         }
     }
 }

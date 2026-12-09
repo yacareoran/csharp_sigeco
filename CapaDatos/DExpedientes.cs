@@ -122,5 +122,115 @@ namespace CapaDatos
             }
             return DtResultado;
         }
+
+        // Buscar expediente por Número Interno
+        public DataTable BuscarExpedientexNumero(string expedienteInterno)
+        {
+            DataTable DtResultado = new DataTable("expedientes");
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    using (SqlCommand SqlCmd = new SqlCommand("buscar_ExpedientesxNumero", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+                        SqlCmd.Parameters.Add("@expediente_interno", SqlDbType.VarChar, 50).Value = expedienteInterno;
+
+                        SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
+                        SqlDat.Fill(DtResultado);
+                    }
+                }
+                catch (Exception)
+                {
+                    DtResultado = null;
+                }
+            }
+            return DtResultado;
+        }
+
+        // Buscar expediente por Carátula (para búsqueda mientras escribe)
+        public DataTable BuscarExpedientexCaratula(string caratula)
+        {
+            DataTable DtResultado = new DataTable("expedientes");
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    using (SqlCommand SqlCmd = new SqlCommand("buscar_ExpedientesxCaratula", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+                        SqlCmd.Parameters.Add("@caratula", SqlDbType.VarChar, 250).Value = caratula;
+
+                        SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
+                        SqlDat.Fill(DtResultado);
+                    }
+                }
+                catch (Exception)
+                {
+                    DtResultado = null;
+                }
+            }
+            return DtResultado;
+        }
+
+        // Registrar un pase / movimiento de expediente
+        public string InsertarSeguimientoExpediente(int expedienteId, int sectorDestinoId, int estadoId, int usuarioId, string sectorOrigenNombre, string comentario)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("sp_InsertarSeguimientoExpediente", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlCmd.Parameters.Add("@expediente_id", SqlDbType.Int).Value = expedienteId;
+                        SqlCmd.Parameters.Add("@sector_destino_id", SqlDbType.Int).Value = sectorDestinoId;
+                        SqlCmd.Parameters.Add("@estado_id", SqlDbType.Int).Value = estadoId;
+                        SqlCmd.Parameters.Add("@usuario_id", SqlDbType.Int).Value = usuarioId;
+                        SqlCmd.Parameters.Add("@sector_origen_nombre", SqlDbType.VarChar, 150).Value =
+                            string.IsNullOrWhiteSpace(sectorOrigenNombre) ? (object)DBNull.Value : sectorOrigenNombre.Trim();
+                        SqlCmd.Parameters.Add("@comentario", SqlDbType.VarChar, 500).Value =
+                            string.IsNullOrWhiteSpace(comentario) ? (object)DBNull.Value : comentario.Trim();
+
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
+        // Mostrar toda la trazabilidad histórica de un expediente
+        public DataTable MostrarTrazabilidadExpediente(int expedienteId)
+        {
+            DataTable DtResultado = new DataTable("seguimiento_expediente");
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    using (SqlCommand SqlCmd = new SqlCommand("sp_MostrarTrazabilidadExpediente", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+                        SqlCmd.Parameters.Add("@expediente_id", SqlDbType.Int).Value = expedienteId;
+
+                        SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
+                        SqlDat.Fill(DtResultado);
+                    }
+                }
+                catch (Exception)
+                {
+                    DtResultado = null;
+                }
+            }
+            return DtResultado;
+        }
+
     }
 }

@@ -42,16 +42,16 @@ namespace CapaPresentacion
         private void btnNotasIngresadasModulo_Click(object sender, EventArgs e)
         {
             EstiloRibbon.MarcarBotonActivo(this.panel2, this.btnIngresarNotasPedido);
-            FrmComprasNotaPedido notaPedido = new FrmComprasNotaPedido();
-            NavegadorPanel.Abrir(notaPedido, this.panelContenedor, ref formularioActivo);
+            //FrmComprasNotaPedido notaPedido = new FrmComprasNotaPedido();
+            //NavegadorPanel.Abrir(notaPedido, this.panelContenedor, ref formularioActivo);
             EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
            
         }
 
         private void btnModificarEncabezadoNotaPedido_Click(object sender, EventArgs e)
         {
-            FrmModificarEncabezadoNotaPedido modificarEncabezadoNotaPedido = new FrmModificarEncabezadoNotaPedido();
-            NavegadorPanel.Abrir(modificarEncabezadoNotaPedido, this.panelContenedor, ref formularioActivo);
+            //FrmModificarEncabezadoNotaPedido modificarEncabezadoNotaPedido = new FrmModificarEncabezadoNotaPedido();
+            //NavegadorPanel.Abrir(modificarEncabezadoNotaPedido, this.panelContenedor, ref formularioActivo);
         }
 
         private void btnModificarNotaPedido_Click(object sender, EventArgs e)
@@ -76,21 +76,21 @@ namespace CapaPresentacion
 
         private void btnModificarPedidoCompras_Click(object sender, EventArgs e)
         {
-            FrmEditarNotaPedidoCompras modificarCompras = new FrmEditarNotaPedidoCompras();
-            NavegadorPanel.Abrir(modificarCompras, this.panelContenedor, ref formularioActivo);
+            //FrmEditarNotaPedidoCompras modificarCompras = new FrmEditarNotaPedidoCompras();
+            //NavegadorPanel.Abrir(modificarCompras, this.panelContenedor, ref formularioActivo);
             EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnSeguimientoPedidos_Click(object sender, EventArgs e)
         {
-            FrmSeguimientoPedidoCompras seguimiento = new FrmSeguimientoPedidoCompras();
-            seguimiento.txtUsuario.Text = this.txtUsuario.Text;
-            seguimiento.txtIdUsuario.Text = this.txtIdUsuario.Text;
-            seguimiento.txtLegajo.Text = this.txtLegajoUsuario.Text;
-            seguimiento.txtOrigen.Text = this.txtSector.Text;
-            seguimiento.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text;
-            NavegadorPanel.Abrir(seguimiento, this.panelContenedor, ref formularioActivo);
-            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
+            //FrmSeguimientoPedidoCompras seguimiento = new FrmSeguimientoPedidoCompras();
+            //seguimiento.txtUsuario.Text = this.txtUsuario.Text;
+            //seguimiento.txtIdUsuario.Text = this.txtIdUsuario.Text;
+            //seguimiento.txtLegajo.Text = this.txtLegajoUsuario.Text;
+            //seguimiento.txtOrigen.Text = this.txtSector.Text;
+            //seguimiento.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text;
+            //NavegadorPanel.Abrir(seguimiento, this.panelContenedor, ref formularioActivo);
+            //EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnGenerarExpediente_Click(object sender, EventArgs e)
@@ -105,12 +105,11 @@ namespace CapaPresentacion
         private void btnSeguimientoExpedientes_Click(object sender, EventArgs e)
         {
             FrmSeguimientoExpedientes seguimientoExpediente = new FrmSeguimientoExpedientes();
-            NavegadorPanel.Abrir(seguimientoExpediente, this.panelContenedor, ref formularioActivo);
-            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
             seguimientoExpediente.txtUsuario.Text = this.txtUsuario.Text;
             seguimientoExpediente.txtIdUsuario.Text = this.txtIdUsuario.Text;
             seguimientoExpediente.txtSector.Text = this.txtSector.Text;
-
+            NavegadorPanel.Abrir(seguimientoExpediente, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
     }
 }

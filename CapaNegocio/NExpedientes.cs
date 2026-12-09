@@ -36,5 +36,30 @@ namespace CapaNegocio
 
             return Obj.Insertar(Obj, detalles);
         }
+
+        public static DataTable BuscarExpedientexNumero(string expedienteInterno)
+        {
+            DExpedientes Obj = new DExpedientes();
+            return Obj.BuscarExpedientexNumero(expedienteInterno);
+        }
+
+        public static DataTable BuscarExpedientexCaratula(string caratula)
+        {
+            DExpedientes Obj = new DExpedientes();
+            return Obj.BuscarExpedientexCaratula(caratula);
+        }
+
+        public static string InsertarSeguimientoExpediente(int expedienteId, int sectorDestinoId, int estadoId, int usuarioId, string sectorOrigenNombre, string comentario)
+        {
+            DExpedientes Obj = new DExpedientes();
+            return Obj.InsertarSeguimientoExpediente(expedienteId, sectorDestinoId, estadoId, usuarioId, sectorOrigenNombre, comentario);
+        }
+
+        public static DataTable MostrarTrazabilidadExpediente(int expedienteId)
+        {
+            DExpedientes Obj = new DExpedientes();
+            return Obj.MostrarTrazabilidadExpediente(expedienteId);
+        }
+
     }
 }
