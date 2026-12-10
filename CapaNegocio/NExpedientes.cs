@@ -61,5 +61,11 @@ namespace CapaNegocio
             return Obj.MostrarTrazabilidadExpediente(expedienteId);
         }
 
+        public static string RecibirSeguimientoExpediente(int expedienteId, int usuarioReceptorId)
+        {
+            DExpedientes Obj = new DExpedientes();
+            return Obj.RecibirSeguimientoExpediente(expedienteId, usuarioReceptorId);
+        }
+
     }
 }

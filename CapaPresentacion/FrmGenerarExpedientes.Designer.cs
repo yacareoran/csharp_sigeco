@@ -64,6 +64,7 @@
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.txtUsuario = new System.Windows.Forms.TextBox();
             this.txtIdUsuario = new System.Windows.Forms.TextBox();
+            this.txtIdSectoresInternos = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPedidos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPedidoExpedientes)).BeginInit();
@@ -405,11 +406,19 @@
             this.txtIdUsuario.Size = new System.Drawing.Size(100, 20);
             this.txtIdUsuario.TabIndex = 36;
             // 
+            // txtIdSectoresInternos
+            // 
+            this.txtIdSectoresInternos.Location = new System.Drawing.Point(237, 674);
+            this.txtIdSectoresInternos.Name = "txtIdSectoresInternos";
+            this.txtIdSectoresInternos.Size = new System.Drawing.Size(77, 20);
+            this.txtIdSectoresInternos.TabIndex = 37;
+            // 
             // FrmGenerarExpedientes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1330, 714);
+            this.Controls.Add(this.txtIdSectoresInternos);
             this.Controls.Add(this.txtIdUsuario);
             this.Controls.Add(this.txtUsuario);
             this.Controls.Add(this.barraTituloRibbon1);
@@ -486,5 +495,6 @@
         private BarraTituloRibbon barraTituloRibbon1;
         public System.Windows.Forms.TextBox txtUsuario;
         public System.Windows.Forms.TextBox txtIdUsuario;
+        public System.Windows.Forms.TextBox txtIdSectoresInternos;
     }
 }

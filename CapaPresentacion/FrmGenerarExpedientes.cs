@@ -53,6 +53,12 @@ namespace CapaPresentacion
             this.LlenarComboOrganismo();
             this.LlenarComboOrganismoDestino();
             this.LlenarComboTipoContratacion();
+
+            if (int.TryParse(this.txtIdSectoresInternos.Text.Trim(), out int idSectorSesion) && idSectorSesion > 0)
+            {
+                this.cmbSectorIniciador.SelectedValue = idSectorSesion;
+                this.cmbSectorIniciador.Enabled = false;
+            }
         }
 
         private List<DCargarPedidos> lst = new List<DCargarPedidos>();

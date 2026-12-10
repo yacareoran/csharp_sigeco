@@ -232,5 +232,31 @@ namespace CapaDatos
             return DtResultado;
         }
 
+        //Para recepción de expedientes
+        public string RecibirSeguimientoExpediente(int expedienteId, int usuarioReceptorId)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("sp_RecibirSeguimientoExpediente", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+                        SqlCmd.Parameters.Add("@expediente_id", SqlDbType.Int).Value = expedienteId;
+                        SqlCmd.Parameters.Add("@usuario_receptor_id", SqlDbType.Int).Value = usuarioReceptorId;
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
     }
 }

@@ -199,5 +199,74 @@ namespace CapaPresentacion
             }
 
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (this.idExpedienteSeleccionado <= 0)
+            {
+                MessageBox.Show("Seleccione primero un expediente de la grilla superior.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(this.txtIdUsuario.Text.Trim(), out int idUsuarioReceptor) || idUsuarioReceptor <= 0)
+            {
+                MessageBox.Show("No se pudo identificar el usuario de la sesión.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string rpta = NExpedientes.RecibirSeguimientoExpediente(this.idExpedienteSeleccionado, idUsuarioReceptor);
+
+            if (rpta == "OK")
+            {
+                MessageBox.Show("Recepción del expediente registrada a su nombre.", "Recepción Confirmada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MostrarTrazabilidad(this.idExpedienteSeleccionado);
+            }
+            else
+            {
+                MessageBox.Show(rpta, "Aviso de Recepción", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnImprimirTrazabilidad_Click(object sender, EventArgs e)
+        {
+            if (this.idExpedienteSeleccionado <= 0 || this.dgvExpedientes.CurrentRow == null)
+            {
+                MessageBox.Show("Seleccione primero un expediente de la grilla superior para imprimir su trazabilidad.",
+                                "Expediente Requerido",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataTable dtTrazabilidad = this.dgvTrazabilidadExpedientes.DataSource as DataTable;
+            if (dtTrazabilidad == null || dtTrazabilidad.Rows.Count == 0)
+            {
+                MessageBox.Show("El expediente seleccionado no tiene movimientos registrados para imprimir.",
+                                "Sin Movimientos",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                return;
+            }
+
+            DataGridViewRow filaExp = this.dgvExpedientes.CurrentRow;
+            string nroExpte = filaExp.Cells["Expte_Nro"].Value?.ToString() ?? "";
+            string caratula = filaExp.Cells["Caratula"].Value?.ToString() ?? "";
+            string sectorIniciador = filaExp.Cells["Sector_Iniciador"].Value?.ToString() ?? "";
+            string sectorActual = filaExp.Cells["Sector_Destino"].Value?.ToString() ?? "";
+            string notasPedido = this.dgvExpedientes.Columns.Contains("Notas_Pedido")
+                ? (filaExp.Cells["Notas_Pedido"].Value?.ToString() ?? "Sin pedidos")
+                : "";
+
+            ReporteImprimirTrazabilidad reporte = new ReporteImprimirTrazabilidad(
+                nroExpte,
+                caratula,
+                sectorIniciador,
+                sectorActual,
+                notasPedido,
+                dtTrazabilidad);
+
+            reporte.MostrarVistaPrevia();
+        }
+
     }
 }

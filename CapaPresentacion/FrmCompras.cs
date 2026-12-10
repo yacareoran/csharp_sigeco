@@ -95,11 +95,19 @@ namespace CapaPresentacion
 
         private void btnGenerarExpediente_Click(object sender, EventArgs e)
         {
+            
+
             FrmGenerarExpedientes generarExpedientes = new FrmGenerarExpedientes();
             generarExpedientes.txtUsuario.Text = this.txtUsuario.Text;
             generarExpedientes.txtIdUsuario.Text = this.txtIdUsuario.Text;
+            generarExpedientes.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text; // <-- Pasa el ID del sector de sesión (3 = DIVISION COMPRAS)
+
             NavegadorPanel.Abrir(generarExpedientes, this.panelContenedor, ref formularioActivo);
             EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
+
+
+
+
         }
 
         private void btnSeguimientoExpedientes_Click(object sender, EventArgs e)

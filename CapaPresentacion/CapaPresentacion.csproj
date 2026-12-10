@@ -187,6 +187,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="ReporteImprimirTrazabilidad.cs" />
     <Compile Include="Reporte\Formulario_Pedido\ReporteImprimirPedido.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.txtBuscarExpedientes = new System.Windows.Forms.TextBox();
             this.btnBuscarExpediente = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -47,17 +46,12 @@
             this.cmbEstado = new System.Windows.Forms.ComboBox();
             this.cmbSeleccionarEstadoTramite = new System.Windows.Forms.Label();
             this.btnEnviarPase = new System.Windows.Forms.Button();
+            this.btnRecibirExpediente = new System.Windows.Forms.Button();
+            this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
+            this.btnImprimirTrazabilidad = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpedientes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTrazabilidadExpedientes)).BeginInit();
             this.SuspendLayout();
-            // 
-            // barraTituloRibbon1
-            // 
-            this.barraTituloRibbon1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 0);
-            this.barraTituloRibbon1.Name = "barraTituloRibbon1";
-            this.barraTituloRibbon1.Size = new System.Drawing.Size(1445, 58);
-            this.barraTituloRibbon1.TabIndex = 0;
             // 
             // txtBuscarExpedientes
             // 
@@ -213,11 +207,41 @@
             this.btnEnviarPase.UseVisualStyleBackColor = true;
             this.btnEnviarPase.Click += new System.EventHandler(this.btnEnviarPase_Click);
             // 
+            // btnRecibirExpediente
+            // 
+            this.btnRecibirExpediente.Location = new System.Drawing.Point(596, 584);
+            this.btnRecibirExpediente.Name = "btnRecibirExpediente";
+            this.btnRecibirExpediente.Size = new System.Drawing.Size(118, 21);
+            this.btnRecibirExpediente.TabIndex = 19;
+            this.btnRecibirExpediente.Text = "Recibir Expediente";
+            this.btnRecibirExpediente.UseVisualStyleBackColor = true;
+            this.btnRecibirExpediente.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // barraTituloRibbon1
+            // 
+            this.barraTituloRibbon1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 0);
+            this.barraTituloRibbon1.Name = "barraTituloRibbon1";
+            this.barraTituloRibbon1.Size = new System.Drawing.Size(1445, 58);
+            this.barraTituloRibbon1.TabIndex = 0;
+            // 
+            // btnImprimirTrazabilidad
+            // 
+            this.btnImprimirTrazabilidad.Location = new System.Drawing.Point(602, 469);
+            this.btnImprimirTrazabilidad.Name = "btnImprimirTrazabilidad";
+            this.btnImprimirTrazabilidad.Size = new System.Drawing.Size(111, 22);
+            this.btnImprimirTrazabilidad.TabIndex = 20;
+            this.btnImprimirTrazabilidad.Text = "Trazabilidad";
+            this.btnImprimirTrazabilidad.UseVisualStyleBackColor = true;
+            this.btnImprimirTrazabilidad.Click += new System.EventHandler(this.btnImprimirTrazabilidad_Click);
+            // 
             // FrmSeguimientoExpedientes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1445, 645);
+            this.Controls.Add(this.btnImprimirTrazabilidad);
+            this.Controls.Add(this.btnRecibirExpediente);
             this.Controls.Add(this.btnEnviarPase);
             this.Controls.Add(this.cmbSeleccionarEstadoTramite);
             this.Controls.Add(this.cmbEstado);
@@ -269,5 +293,7 @@
         private System.Windows.Forms.ComboBox cmbEstado;
         private System.Windows.Forms.Label cmbSeleccionarEstadoTramite;
         private System.Windows.Forms.Button btnEnviarPase;
+        private System.Windows.Forms.Button btnRecibirExpediente;
+        private System.Windows.Forms.Button btnImprimirTrazabilidad;
     }
 }
