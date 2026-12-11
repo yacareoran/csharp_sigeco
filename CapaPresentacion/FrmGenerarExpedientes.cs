@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;//para validaciones
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 namespace CapaPresentacion
 {
@@ -57,9 +58,9 @@ namespace CapaPresentacion
             if (int.TryParse(this.txtIdSectoresInternos.Text.Trim(), out int idSectorSesion) && idSectorSesion > 0)
             {
                 this.cmbSectorIniciador.SelectedValue = idSectorSesion;
-                this.cmbSectorIniciador.Enabled = false;
             }
         }
+
 
         private List<DCargarPedidos> lst = new List<DCargarPedidos>();
         private List<DCargarDetalles> lsd = new List<DCargarDetalles>();
@@ -739,13 +740,15 @@ namespace CapaPresentacion
                     string expedienteInterno = this.lblExpedienteInterno.Text.Trim();
                     string caratula = this.txtCaratula.Text.Trim();
                     DateTime fechaCreacion = DateTime.Now;
-                    int sectorIniciador = Convert.ToInt32(this.cmbSectorIniciador.SelectedValue);
+                    //int sectorIniciador = Convert.ToInt32(this.cmbSectorIniciador.SelectedValue);
+                    int sectorIniciador = Convert.ToInt32(this.txtIdSectoresInternos.Text);
+                    MessageBox.Show("El sector iniciador es: " + " " + sectorIniciador);
                     int sectorDestino = Convert.ToInt32(this.cmbSectorDestino.SelectedValue);
                     decimal montoTotal = _totalGeneralAcumulado;
 
                     // IMPORTANTE: Cambia esta variable por el nombre real de cómo guardas el ID del usuario logueado en este form
                     int usuarioIniciador = Convert.ToInt32(this.txtIdUsuario.Text.Trim());
-
+                
                     // 4. Llamamos a la Capa de Negocio (guarda cabecera + todos los pedidos en una sola transacción)
                     string rpta = NExpedientes.Insertar(
                         expedienteInterno,

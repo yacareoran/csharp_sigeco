@@ -153,6 +153,52 @@ namespace CapaPresentacion
                 return;
             }
 
+            int idSectorDestinoActual = Convert.ToInt32(this.cmbSectoresInternos.SelectedValue);
+            string sectorDestinoNombre = this.cmbSectoresInternos.Text.Trim();
+            string sectorUsuarioActual = this.txtSector.Text.Trim();
+            string sectorUbicacionExpediente = this.dgvExpedientes.Columns.Contains("Sector_Destino")
+                ? (this.dgvExpedientes.CurrentRow?.Cells["Sector_Destino"].Value?.ToString().Trim() ?? "")
+                : "";
+
+            // 1A. Validación exacta por ID del sector del usuario (inmune a errores de tipeo en texto)
+            if (int.TryParse(this.txtIdSectoresInternos.Text.Trim(), out int idSectorUsuarioActual) &&
+                idSectorUsuarioActual > 0 &&
+                idSectorDestinoActual == idSectorUsuarioActual)
+            {
+                MessageBox.Show($"No puede enviar el expediente a su propio sector ({sectorDestinoNombre}). Seleccione un sector destino diferente.",
+                                "Validación de Pase",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.cmbSectoresInternos.Focus();
+                return;
+            }
+
+            // 1B. Validación de respaldo por nombre de texto libre (por si algún menú no envió el ID)
+            if (!string.IsNullOrEmpty(sectorUsuarioActual) &&
+                sectorDestinoNombre.Equals(sectorUsuarioActual, StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show($"No puede enviar el expediente a su mismo sector ({sectorUsuarioActual}). Seleccione un sector destino diferente.",
+                                "Validación de Pase",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.cmbSectoresInternos.Focus();
+                return;
+            }
+
+            // 2. Validar que no se envíe al mismo sector donde ya se encuentra actualmente el expediente
+            if (!string.IsNullOrEmpty(sectorUbicacionExpediente) &&
+                sectorDestinoNombre.Equals(sectorUbicacionExpediente, StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show($"El expediente ya se encuentra actualmente en el sector {sectorUbicacionExpediente}.",
+                                "Validación de Pase",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.cmbSectoresInternos.Focus();
+                return;
+            }
+
+
+
             if (!int.TryParse(this.txtIdUsuario.Text.Trim(), out int idUsuario) || idUsuario <= 0)
             {
                 MessageBox.Show("No se pudo identificar el usuario de la sesión actual.",
@@ -202,7 +248,7 @@ namespace CapaPresentacion
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (this.idExpedienteSeleccionado <= 0)
+            if (this.idExpedienteSeleccionado <= 0 || this.dgvExpedientes.CurrentRow == null)
             {
                 MessageBox.Show("Seleccione primero un expediente de la grilla superior.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -211,6 +257,23 @@ namespace CapaPresentacion
             if (!int.TryParse(this.txtIdUsuario.Text.Trim(), out int idUsuarioReceptor) || idUsuarioReceptor <= 0)
             {
                 MessageBox.Show("No se pudo identificar el usuario de la sesión.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Validación rápida en pantalla: verificar que el sector destino del expediente coincida con la oficina del usuario
+            string sectorDestinoExpediente = this.dgvExpedientes.Columns.Contains("Sector_Destino")
+                ? (this.dgvExpedientes.CurrentRow.Cells["Sector_Destino"].Value?.ToString().Trim() ?? "")
+                : "";
+            string sectorUsuarioSesion = this.txtSector.Text.Trim();
+
+            if (!string.IsNullOrEmpty(sectorDestinoExpediente) &&
+                !string.IsNullOrEmpty(sectorUsuarioSesion) &&
+                !sectorDestinoExpediente.Equals(sectorUsuarioSesion, StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show($"No puede recibir este expediente porque está dirigido al sector \"{sectorDestinoExpediente}\" y usted pertenece a \"{sectorUsuarioSesion}\".",
+                                "Recepción No Autorizada",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
                 return;
             }
 

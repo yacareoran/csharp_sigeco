@@ -49,6 +49,7 @@
             this.btnRecibirExpediente = new System.Windows.Forms.Button();
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.btnImprimirTrazabilidad = new System.Windows.Forms.Button();
+            this.txtIdSectoresInternos = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpedientes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTrazabilidadExpedientes)).BeginInit();
             this.SuspendLayout();
@@ -111,7 +112,6 @@
             this.txtUsuario.Name = "txtUsuario";
             this.txtUsuario.Size = new System.Drawing.Size(196, 20);
             this.txtUsuario.TabIndex = 7;
-            this.txtUsuario.Visible = false;
             // 
             // txtIdUsuario
             // 
@@ -119,7 +119,6 @@
             this.txtIdUsuario.Name = "txtIdUsuario";
             this.txtIdUsuario.Size = new System.Drawing.Size(100, 20);
             this.txtIdUsuario.TabIndex = 8;
-            this.txtIdUsuario.Visible = false;
             // 
             // txtSector
             // 
@@ -127,7 +126,6 @@
             this.txtSector.Name = "txtSector";
             this.txtSector.Size = new System.Drawing.Size(100, 20);
             this.txtSector.TabIndex = 9;
-            this.txtSector.Visible = false;
             // 
             // dgvTrazabilidadExpedientes
             // 
@@ -235,11 +233,19 @@
             this.btnImprimirTrazabilidad.UseVisualStyleBackColor = true;
             this.btnImprimirTrazabilidad.Click += new System.EventHandler(this.btnImprimirTrazabilidad_Click);
             // 
+            // txtIdSectoresInternos
+            // 
+            this.txtIdSectoresInternos.Location = new System.Drawing.Point(504, 614);
+            this.txtIdSectoresInternos.Name = "txtIdSectoresInternos";
+            this.txtIdSectoresInternos.Size = new System.Drawing.Size(100, 20);
+            this.txtIdSectoresInternos.TabIndex = 21;
+            // 
             // FrmSeguimientoExpedientes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1445, 645);
+            this.Controls.Add(this.txtIdSectoresInternos);
             this.Controls.Add(this.btnImprimirTrazabilidad);
             this.Controls.Add(this.btnRecibirExpediente);
             this.Controls.Add(this.btnEnviarPase);
@@ -295,5 +301,6 @@
         private System.Windows.Forms.Button btnEnviarPase;
         private System.Windows.Forms.Button btnRecibirExpediente;
         private System.Windows.Forms.Button btnImprimirTrazabilidad;
+        public System.Windows.Forms.TextBox txtIdSectoresInternos;
     }
 }

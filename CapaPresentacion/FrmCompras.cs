@@ -116,6 +116,7 @@ namespace CapaPresentacion
             seguimientoExpediente.txtUsuario.Text = this.txtUsuario.Text;
             seguimientoExpediente.txtIdUsuario.Text = this.txtIdUsuario.Text;
             seguimientoExpediente.txtSector.Text = this.txtSector.Text;
+            seguimientoExpediente.txtIdSectoresInternos.Text = this.txtSectoresInternos.Text; // <-- Nuevo ID exacto
             NavegadorPanel.Abrir(seguimientoExpediente, this.panelContenedor, ref formularioActivo);
             EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
