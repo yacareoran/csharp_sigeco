@@ -80,6 +80,7 @@
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.btnExportarPlantillaExcel = new System.Windows.Forms.Button();
             this.btnImportarExcel = new System.Windows.Forms.Button();
+            this.btnAgregarUnidadMedida = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAgregarNotaPedido)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -268,8 +269,9 @@
             this.cmbUnidadMedida.Location = new System.Drawing.Point(386, 48);
             this.cmbUnidadMedida.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.cmbUnidadMedida.Name = "cmbUnidadMedida";
-            this.cmbUnidadMedida.Size = new System.Drawing.Size(205, 24);
+            this.cmbUnidadMedida.Size = new System.Drawing.Size(221, 24);
             this.cmbUnidadMedida.TabIndex = 11;
+            this.cmbUnidadMedida.DropDown += new System.EventHandler(this.cmbUnidadMedida_DropDown);
             this.cmbUnidadMedida.TextChanged += new System.EventHandler(this.cmbUnidadMedida_TextChanged);
             // 
             // label6
@@ -334,7 +336,7 @@
             // txtConcepto
             // 
             this.txtConcepto.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtConcepto.Location = new System.Drawing.Point(696, 49);
+            this.txtConcepto.Location = new System.Drawing.Point(761, 49);
             this.txtConcepto.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtConcepto.Name = "txtConcepto";
             this.txtConcepto.Size = new System.Drawing.Size(340, 22);
@@ -343,7 +345,7 @@
             // txtPrecioUnitario
             // 
             this.txtPrecioUnitario.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPrecioUnitario.Location = new System.Drawing.Point(1191, 47);
+            this.txtPrecioUnitario.Location = new System.Drawing.Point(1237, 47);
             this.txtPrecioUnitario.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtPrecioUnitario.Name = "txtPrecioUnitario";
             this.txtPrecioUnitario.Size = new System.Drawing.Size(173, 22);
@@ -364,7 +366,7 @@
             this.label9.AutoSize = true;
             this.label9.BackColor = System.Drawing.SystemColors.Control;
             this.label9.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(613, 50);
+            this.label9.Location = new System.Drawing.Point(678, 50);
             this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(77, 19);
@@ -376,7 +378,7 @@
             this.label10.AutoSize = true;
             this.label10.BackColor = System.Drawing.SystemColors.Control;
             this.label10.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(1069, 50);
+            this.label10.Location = new System.Drawing.Point(1115, 50);
             this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(114, 19);
@@ -584,11 +586,25 @@
             this.btnImportarExcel.UseVisualStyleBackColor = true;
             this.btnImportarExcel.Click += new System.EventHandler(this.btnImportarExcel_Click);
             // 
+            // btnAgregarUnidadMedida
+            // 
+            this.btnAgregarUnidadMedida.BackColor = System.Drawing.Color.White;
+            this.btnAgregarUnidadMedida.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnAgregarUnidadMedida.Image = ((System.Drawing.Image)(resources.GetObject("btnAgregarUnidadMedida.Image")));
+            this.btnAgregarUnidadMedida.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAgregarUnidadMedida.Location = new System.Drawing.Point(622, 47);
+            this.btnAgregarUnidadMedida.Name = "btnAgregarUnidadMedida";
+            this.btnAgregarUnidadMedida.Size = new System.Drawing.Size(44, 27);
+            this.btnAgregarUnidadMedida.TabIndex = 42;
+            this.btnAgregarUnidadMedida.UseVisualStyleBackColor = false;
+            this.btnAgregarUnidadMedida.Click += new System.EventHandler(this.btnAgregarUnidadMedida_Click);
+            // 
             // FrmNotaPedido
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1590, 709);
+            this.Controls.Add(this.btnAgregarUnidadMedida);
             this.Controls.Add(this.btnImportarExcel);
             this.Controls.Add(this.btnExportarPlantillaExcel);
             this.Controls.Add(this.barraTituloRibbon1);
@@ -695,5 +711,6 @@
         private BarraTituloRibbon barraTituloRibbon1;
         private System.Windows.Forms.Button btnExportarPlantillaExcel;
         private System.Windows.Forms.Button btnImportarExcel;
+        private System.Windows.Forms.Button btnAgregarUnidadMedida;
     }
 }

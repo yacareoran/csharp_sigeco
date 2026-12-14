@@ -79,7 +79,97 @@ namespace CapaDatos
             }
             return DtResultado;
         }//fin mostrar
+         // Método Insertar (devuelve "OK" o el mensaje de validación de SQL Server)
+        public string Insertar(DUnidadMedida UnidadMedida)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("spinsertar_UnidadMedida", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
 
+                        SqlParameter ParId = new SqlParameter("@id_unidad_medida", SqlDbType.Int);
+                        ParId.Direction = ParameterDirection.Output;
+                        SqlCmd.Parameters.Add(ParId);
+
+                        SqlCmd.Parameters.Add("@medida", SqlDbType.NVarChar, 250).Value = UnidadMedida.Unidad_medida;
+
+                        SqlCmd.ExecuteNonQuery();
+
+                        if (ParId.Value != null && ParId.Value != DBNull.Value)
+                        {
+                            UnidadMedida.Id_unidad_medida = Convert.ToInt32(ParId.Value);
+                        }
+
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
+        // Método Editar
+        public string Editar(DUnidadMedida UnidadMedida)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("speditar_UnidadMedida", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlCmd.Parameters.Add("@id_unidad_medida", SqlDbType.Int).Value = UnidadMedida.Id_unidad_medida;
+                        SqlCmd.Parameters.Add("@medida", SqlDbType.NVarChar, 250).Value = UnidadMedida.Unidad_medida;
+
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
+        // Método Eliminar
+        public string Eliminar(DUnidadMedida UnidadMedida)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("speliminar_UnidadMedida", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlCmd.Parameters.Add("@id_unidad_medida", SqlDbType.Int).Value = UnidadMedida.Id_unidad_medida;
+
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
 
     }
 }

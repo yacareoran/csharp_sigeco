@@ -144,6 +144,33 @@
   <metadata name="Column9.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="Column1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column3.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column4.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column6.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column7.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column5.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column8.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column9.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnRegistrarPedido.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -243,6 +270,51 @@
         SRx+D7zT9QsNM1Ka8vNLubmW0kjincQrBvxFJkRzPgrwSOa/WBVU/eUbfQgEH8MEenbsPQbcjwH4Esfh
         v4ah02xD+WuZZ7iU7pruVuXlkb+JmPPoBgAAACtuOCSQ7VXLHtjPr/tD0Pft/wB9fXYPB08LSVGlsv1P
         504m4kxufY+WZZg06kkk7KyslZaeSP/Z
+</value>
+  </data>
+  <data name="btnAgregarUnidadMedida.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
 </value>
   </data>
 </root>

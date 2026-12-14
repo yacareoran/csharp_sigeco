@@ -929,6 +929,28 @@ namespace CapaPresentacion
             }
         }
 
+        private void btnAgregarUnidadMedida_Click(object sender, EventArgs e)
+        {
+            FrmUnidadMedida unidadMedida = new FrmUnidadMedida();   
+            unidadMedida.ShowDialog();
+        }
+
+        private void cmbUnidadMedida_DropDown(object sender, EventArgs e)
+        {
+            // Guardamos el ID seleccionado actualmente para no perderlo al refrescar la lista
+            object valorActual = this.cmbUnidadMedida.SelectedValue;
+
+            // Recargamos las unidades de medida actualizadas desde SQL Server
+            this.cmbUnidadMedida.DataSource = NUnidadMedida.Mostrar();
+            this.cmbUnidadMedida.ValueMember = "id_unidad_medida";
+            this.cmbUnidadMedida.DisplayMember = "medida";
+
+            // Restauramos la selección que tenía antes de desplegar (si existía)
+            if (valorActual != null && valorActual != DBNull.Value)
+            {
+                this.cmbUnidadMedida.SelectedValue = valorActual;
+            }
+        }
     }
 
 }
