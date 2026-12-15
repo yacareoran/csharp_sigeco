@@ -89,6 +89,14 @@ namespace CapaPresentacion
             {
                 this.dgvExpedientes.Columns["id_expediente"].Visible = false;
             }
+            if (this.dgvExpedientes.Columns.Contains("id_expediente"))
+                this.dgvExpedientes.Columns["id_expediente"].Visible = false;
+
+            if (this.dgvExpedientes.Columns.Contains("sector_iniciador_id"))
+                this.dgvExpedientes.Columns["sector_iniciador_id"].Visible = false;
+
+            if (this.dgvExpedientes.Columns.Contains("sector_destino_id"))
+                this.dgvExpedientes.Columns["sector_destino_id"].Visible = false;
         }
         
         // 1. Al hacer clic en cualquier fila de dgvExpedientes, cargamos al instante su trazabilidad a la derecha 
@@ -119,7 +127,95 @@ namespace CapaPresentacion
             {
                 this.dgvTrazabilidadExpedientes.Columns["id_seguimiento"].Visible = false;
             }
+
+            this.ActualizarEstadoBotonesPase();
         }
+
+        private void ActualizarEstadoBotonesPase()
+        {
+            if (this.dgvExpedientes.CurrentRow == null || this.idExpedienteSeleccionado <= 0)
+            {
+                this.btnRecibirExpediente.Enabled = false;
+                this.btnEnviarPase.Enabled = false;
+                return;
+            }
+
+            int.TryParse(this.txtIdSectoresInternos.Text.Trim(), out int idSectorUsuario);
+            string nombreSectorUsuario = this.txtSector.Text.Trim();
+
+            // Si no llegó ni el ID ni el nombre del sector de sesión, bloqueamos por seguridad
+            if (idSectorUsuario <= 0 && string.IsNullOrEmpty(nombreSectorUsuario))
+            {
+                this.btnRecibirExpediente.Enabled = false;
+                this.btnEnviarPase.Enabled = false;
+                return;
+            }
+
+            DataTable dtTrazabilidad = this.dgvTrazabilidadExpedientes.DataSource as DataTable;
+
+            // CASO 1: Expediente recién creado (aún sin ningún movimiento en seguimiento_expediente)
+            if (dtTrazabilidad == null || dtTrazabilidad.Rows.Count == 0)
+            {
+                int idSectorIniciador = 0;
+                if (this.dgvExpedientes.Columns.Contains("sector_iniciador_id") &&
+                    this.dgvExpedientes.CurrentRow.Cells["sector_iniciador_id"].Value != null)
+                {
+                    int.TryParse(this.dgvExpedientes.CurrentRow.Cells["sector_iniciador_id"].Value.ToString(), out idSectorIniciador);
+                }
+
+                string nombreSectorIniciador = this.dgvExpedientes.Columns.Contains("Sector_Iniciador")
+                    ? (this.dgvExpedientes.CurrentRow.Cells["Sector_Iniciador"].Value?.ToString().Trim() ?? "")
+                    : "";
+
+                bool esMiSectorIniciador = (idSectorUsuario > 0 && idSectorIniciador == idSectorUsuario) ||
+                                           (idSectorUsuario <= 0 && !string.IsNullOrEmpty(nombreSectorUsuario) &&
+                                            nombreSectorIniciador.Equals(nombreSectorUsuario, StringComparison.OrdinalIgnoreCase));
+
+                this.btnRecibirExpediente.Enabled = false;
+                this.btnEnviarPase.Enabled = esMiSectorIniciador;
+                return;
+            }
+
+            // CASO 2: Expediente que ya tiene movimientos -> verificamos si está en la oficina del usuario actual
+            int idSectorUbicacion = 0;
+            if (this.dgvExpedientes.Columns.Contains("sector_destino_id") &&
+                this.dgvExpedientes.CurrentRow.Cells["sector_destino_id"].Value != null)
+            {
+                int.TryParse(this.dgvExpedientes.CurrentRow.Cells["sector_destino_id"].Value.ToString(), out idSectorUbicacion);
+            }
+
+            string nombreSectorUbicacion = this.dgvExpedientes.Columns.Contains("Sector_Destino")
+                ? (this.dgvExpedientes.CurrentRow.Cells["Sector_Destino"].Value?.ToString().Trim() ?? "")
+                : "";
+
+            bool estaEnMiSector = (idSectorUsuario > 0 && idSectorUbicacion == idSectorUsuario) ||
+                                  (idSectorUsuario <= 0 && !string.IsNullOrEmpty(nombreSectorUsuario) &&
+                                   nombreSectorUbicacion.Equals(nombreSectorUsuario, StringComparison.OrdinalIgnoreCase));
+
+            MessageBox.Show(
+                            $"Usuario Sector ID: [{idSectorUsuario}] | Nombre: [{nombreSectorUsuario}]\n" +
+                            $"Expte Ubicación ID: [{idSectorUbicacion}] | Nombre: [{nombreSectorUbicacion}]\n" +
+                            $"Filas Trazabilidad: {dtTrazabilidad?.Rows.Count ?? 0}\n" +
+                            $"Valor Recibido_Por: [{(dtTrazabilidad != null && dtTrazabilidad.Rows.Count > 0 && dtTrazabilidad.Columns.Contains("Recibido_Por") ? dtTrazabilidad.Rows[0]["Recibido_Por"] : "COLUMNA NO EXISTE")}]"
+                            );
+
+
+            if (!estaEnMiSector)
+            {
+                this.btnRecibirExpediente.Enabled = false;
+                this.btnEnviarPase.Enabled = false;
+                return;
+            }
+
+            // Revisamos el último movimiento (fila 0, ordenada DESC)
+            string recibidoPor = dtTrazabilidad.Rows[0]["Recibido_Por"]?.ToString().Trim() ?? "";
+            bool pendienteDeRecepcion = recibidoPor.Equals("PENDIENTE DE RECEPCIÓN", StringComparison.OrdinalIgnoreCase);
+
+            this.btnRecibirExpediente.Enabled = pendienteDeRecepcion;
+            this.btnEnviarPase.Enabled = !pendienteDeRecepcion;
+        }
+
+
 
         private void btnEnviarPase_Click(object sender, EventArgs e)
         {
@@ -155,7 +251,8 @@ namespace CapaPresentacion
 
             int idSectorDestinoActual = Convert.ToInt32(this.cmbSectoresInternos.SelectedValue);
             string sectorDestinoNombre = this.cmbSectoresInternos.Text.Trim();
-            string sectorUsuarioActual = this.txtSector.Text.Trim();
+            //string sectorUsuarioActual = this.txtSector.Text.Trim();
+            string sectorUsuarioActual = this.txtIdSectoresInternos.Text.Trim();
             string sectorUbicacionExpediente = this.dgvExpedientes.Columns.Contains("Sector_Destino")
                 ? (this.dgvExpedientes.CurrentRow?.Cells["Sector_Destino"].Value?.ToString().Trim() ?? "")
                 : "";
@@ -210,7 +307,7 @@ namespace CapaPresentacion
 
             int idSectorDestino = Convert.ToInt32(this.cmbSectoresInternos.SelectedValue);
             int idEstado = Convert.ToInt32(this.cmbEstado.SelectedValue);
-            string sectorOrigenNombre = this.txtSector.Text.Trim();
+            string sectorOrigenNombre = this.txtIdSectoresInternos.Text.Trim();
             string comentario = this.txtComentarioExpediente.Text.Trim();
 
             string rpta = NExpedientes.InsertarSeguimientoExpediente(
@@ -288,6 +385,8 @@ namespace CapaPresentacion
             {
                 MessageBox.Show(rpta, "Aviso de Recepción", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+
+            //this.ActualizarEstadoBotonesPase();
         }
 
         private void btnImprimirTrazabilidad_Click(object sender, EventArgs e)
@@ -329,6 +428,7 @@ namespace CapaPresentacion
                 dtTrazabilidad);
 
             reporte.MostrarVistaPrevia();
+
         }
 
     }

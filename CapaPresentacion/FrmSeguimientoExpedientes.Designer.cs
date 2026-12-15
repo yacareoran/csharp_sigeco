@@ -235,7 +235,7 @@
             // 
             // txtIdSectoresInternos
             // 
-            this.txtIdSectoresInternos.Location = new System.Drawing.Point(504, 614);
+            this.txtIdSectoresInternos.Location = new System.Drawing.Point(492, 614);
             this.txtIdSectoresInternos.Name = "txtIdSectoresInternos";
             this.txtIdSectoresInternos.Size = new System.Drawing.Size(100, 20);
             this.txtIdSectoresInternos.TabIndex = 21;

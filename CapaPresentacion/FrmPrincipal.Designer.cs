@@ -46,6 +46,7 @@
             this.txtIdSectoresInternos = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
+            this.btnProcesamientoDatos = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -240,14 +241,29 @@
             this.barraTituloRibbon1.Dock = System.Windows.Forms.DockStyle.Top;
             this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 0);
             this.barraTituloRibbon1.Name = "barraTituloRibbon1";
-            this.barraTituloRibbon1.Size = new System.Drawing.Size(767, 45);
+            this.barraTituloRibbon1.Size = new System.Drawing.Size(767, 58);
             this.barraTituloRibbon1.TabIndex = 15;
+            // 
+            // btnProcesamientoDatos
+            // 
+            this.btnProcesamientoDatos.BackColor = System.Drawing.Color.White;
+            this.btnProcesamientoDatos.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnProcesamientoDatos.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnProcesamientoDatos.Image = ((System.Drawing.Image)(resources.GetObject("btnProcesamientoDatos.Image")));
+            this.btnProcesamientoDatos.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnProcesamientoDatos.Location = new System.Drawing.Point(458, 285);
+            this.btnProcesamientoDatos.Name = "btnProcesamientoDatos";
+            this.btnProcesamientoDatos.Size = new System.Drawing.Size(146, 63);
+            this.btnProcesamientoDatos.TabIndex = 16;
+            this.btnProcesamientoDatos.Text = "      Procesamiento de Datos";
+            this.btnProcesamientoDatos.UseVisualStyleBackColor = false;
             // 
             // FrmPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(767, 444);
+            this.Controls.Add(this.btnProcesamientoDatos);
             this.Controls.Add(this.barraTituloRibbon1);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.txtIdSectoresInternos);
@@ -293,5 +309,6 @@
         public System.Windows.Forms.Button btnProcesamiento;
         private System.Windows.Forms.Label label2;
         private BarraTituloRibbon barraTituloRibbon1;
+        public System.Windows.Forms.Button btnProcesamientoDatos;
     }
 }
