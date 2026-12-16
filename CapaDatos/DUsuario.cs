@@ -154,54 +154,7 @@ namespace CapaDatos
 
         #endregion Constructores
 
-        /*public DataTable Login(DUsuario Usuario)
-        {
-            SqlConnection SqlCon = new SqlConnection();
-            DataTable DtResultado = new DataTable("usuario");
-            try
-            {
-                SqlCon.ConnectionString = Conexion.Cn;
-                SqlCon.Open();
-                SqlCommand SqlCmd = new SqlCommand();
-
-                SqlCmd.Connection = SqlCon;
-                SqlCmd.CommandType = CommandType.StoredProcedure;
-                SqlCmd.CommandText = "sploguin";
-               
-                SqlParameter ParNombre_usuario = new SqlParameter();
-                ParNombre_usuario.SqlDbType = SqlDbType.VarChar;
-                ParNombre_usuario.Size = 50;
-                ParNombre_usuario.ParameterName = "@nombre_usuario";
-                ParNombre_usuario.Value = Usuario.Nombre_usuario;
-                SqlCmd.Parameters.Add(ParNombre_usuario);
-
-                SqlParameter ParPass = new SqlParameter();
-                ParPass.SqlDbType = SqlDbType.VarChar;
-                ParPass.Size = 50;
-                ParPass.ParameterName = "@pasword";
-                ParPass.Value = Usuario.Password;
-                SqlCmd.Parameters.Add(ParPass);
-
-                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
-                SqlDat.Fill(DtResultado);
-
-
-            }
-            catch (Exception)
-            {
-
-                DtResultado = null;
-            }
-            finally
-            {
-                if (SqlCon.State == ConnectionState.Open)
-                {
-                    SqlCon.Close();
-                }
-            }
-            return DtResultado;
-        }*/
-
+        
         //metogo login para probar el programa
 
         public DataTable Login(DUsuario Usuario)
