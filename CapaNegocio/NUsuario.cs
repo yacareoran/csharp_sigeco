@@ -49,6 +49,34 @@ namespace CapaNegocio
             return Obj.Buscar(Obj);
         }
 
+        public static DataTable BuscarLegajo(int legajo)
+        {
+            DUsuario Obj = new DUsuario();
+            return Obj.BuscarLegajo(legajo);
+        }
 
+        //se lo pone aqui por el nivel de proteccion de la conexion cn
+        public static DataTable MostrarRoles()
+        {
+            DUsuario Obj = new DUsuario();
+            return Obj.MostrarRoles();
+        }
+
+        //inicio metodos con auditoria
+        public static string Insertar(string nombreUsuario, string pasword, int dni, int rolesId, int legajo, int sectorId, byte activo, int usuarioEjecutorId)
+        {
+            return new DUsuario().InsertarCompleto(nombreUsuario, pasword, dni, rolesId, legajo, sectorId, activo, usuarioEjecutorId);
+        }
+
+        public static string Editar(int idUsuario, string nombreUsuario, string pasword, int dni, int rolesId, int legajo, int sectorId, byte activo, int usuarioEjecutorId)
+        {
+            return new DUsuario().Editar(idUsuario, nombreUsuario, pasword, dni, rolesId, legajo, sectorId, activo, usuarioEjecutorId);
+        }
+
+        public static string Eliminar(int idUsuario, int usuarioEjecutorId)
+        {
+            return new DUsuario().Eliminar(idUsuario, usuarioEjecutorId);
+        }
+        //fin metodos con auditoria
     }
 }

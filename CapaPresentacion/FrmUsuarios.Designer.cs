@@ -40,10 +40,11 @@
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnBuscar = new System.Windows.Forms.Button();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.btnNuevoUsuarios = new System.Windows.Forms.Button();
-            this.btnGuardarUsuarios = new System.Windows.Forms.Button();
-            this.btnEditarUsuarios = new System.Windows.Forms.Button();
-            this.btnCancelarUsuarios = new System.Windows.Forms.Button();
+            this.btnEliminarUsuarios = new System.Windows.Forms.Button();
+            this.cmbIsActivo = new System.Windows.Forms.ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.cmbSector = new System.Windows.Forms.ComboBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.cmbTipoUsuario = new System.Windows.Forms.ComboBox();
             this.label15 = new System.Windows.Forms.Label();
@@ -54,10 +55,10 @@
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.cmbSector = new System.Windows.Forms.ComboBox();
-            this.cmbIsActivo = new System.Windows.Forms.ComboBox();
-            this.label5 = new System.Windows.Forms.Label();
+            this.btnCancelarUsuarios = new System.Windows.Forms.Button();
+            this.btnEditarUsuarios = new System.Windows.Forms.Button();
+            this.btnGuardarUsuarios = new System.Windows.Forms.Button();
+            this.btnNuevoUsuarios = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataUsuarios)).BeginInit();
@@ -140,7 +141,7 @@
             this.dataUsuarios.Name = "dataUsuarios";
             this.dataUsuarios.Size = new System.Drawing.Size(694, 224);
             this.dataUsuarios.TabIndex = 3;
-            this.dataUsuarios.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataUsuarios_CellContentDoubleClick);
+            //this.dataUsuarios.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataUsuarios_CellDoubleClick_1);
             // 
             // benImprimir
             // 
@@ -180,9 +181,11 @@
             this.btnBuscar.TabIndex = 0;
             this.btnBuscar.Text = "Buscar";
             this.btnBuscar.UseVisualStyleBackColor = false;
+            this.btnBuscar.Click += new System.EventHandler(this.btnBuscar_Click);
             // 
             // tabPage2
             // 
+            this.tabPage2.Controls.Add(this.btnEliminarUsuarios);
             this.tabPage2.Controls.Add(this.cmbIsActivo);
             this.tabPage2.Controls.Add(this.label5);
             this.tabPage2.Controls.Add(this.cmbSector);
@@ -209,54 +212,53 @@
             this.tabPage2.Text = "Mantenimiento";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
-            // btnNuevoUsuarios
+            // btnEliminarUsuarios
             // 
-            this.btnNuevoUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNuevoUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnNuevoUsuarios.Image")));
-            this.btnNuevoUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnNuevoUsuarios.Location = new System.Drawing.Point(134, 38);
-            this.btnNuevoUsuarios.Name = "btnNuevoUsuarios";
-            this.btnNuevoUsuarios.Size = new System.Drawing.Size(122, 41);
-            this.btnNuevoUsuarios.TabIndex = 0;
-            this.btnNuevoUsuarios.Text = "&Nuevo";
-            this.btnNuevoUsuarios.UseVisualStyleBackColor = true;
-            this.btnNuevoUsuarios.Click += new System.EventHandler(this.btnNuevoUsuarios_Click);
+            this.btnEliminarUsuarios.Location = new System.Drawing.Point(563, 38);
+            this.btnEliminarUsuarios.Name = "btnEliminarUsuarios";
+            this.btnEliminarUsuarios.Size = new System.Drawing.Size(122, 41);
+            this.btnEliminarUsuarios.TabIndex = 120;
+            this.btnEliminarUsuarios.Text = "button1";
+            this.btnEliminarUsuarios.UseVisualStyleBackColor = true;
+            this.btnEliminarUsuarios.Click += new System.EventHandler(this.btnEliminarUsuarios_Click);
             // 
-            // btnGuardarUsuarios
+            // cmbIsActivo
             // 
-            this.btnGuardarUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGuardarUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnGuardarUsuarios.Image")));
-            this.btnGuardarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnGuardarUsuarios.Location = new System.Drawing.Point(257, 38);
-            this.btnGuardarUsuarios.Name = "btnGuardarUsuarios";
-            this.btnGuardarUsuarios.Size = new System.Drawing.Size(122, 41);
-            this.btnGuardarUsuarios.TabIndex = 72;
-            this.btnGuardarUsuarios.Text = "&Guardar";
-            this.btnGuardarUsuarios.UseVisualStyleBackColor = true;
+            this.cmbIsActivo.FormattingEnabled = true;
+            this.cmbIsActivo.Location = new System.Drawing.Point(501, 183);
+            this.cmbIsActivo.Name = "cmbIsActivo";
+            this.cmbIsActivo.Size = new System.Drawing.Size(192, 21);
+            this.cmbIsActivo.TabIndex = 119;
             // 
-            // btnEditarUsuarios
+            // label5
             // 
-            this.btnEditarUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEditarUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnEditarUsuarios.Image")));
-            this.btnEditarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnEditarUsuarios.Location = new System.Drawing.Point(380, 38);
-            this.btnEditarUsuarios.Name = "btnEditarUsuarios";
-            this.btnEditarUsuarios.Size = new System.Drawing.Size(122, 41);
-            this.btnEditarUsuarios.TabIndex = 73;
-            this.btnEditarUsuarios.Text = "&Editar";
-            this.btnEditarUsuarios.UseVisualStyleBackColor = true;
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.Location = new System.Drawing.Point(385, 186);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(48, 15);
+            this.label5.TabIndex = 118;
+            this.label5.Text = "Activo:";
             // 
-            // btnCancelarUsuarios
+            // cmbSector
             // 
-            this.btnCancelarUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancelarUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnCancelarUsuarios.Image")));
-            this.btnCancelarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCancelarUsuarios.Location = new System.Drawing.Point(503, 38);
-            this.btnCancelarUsuarios.Name = "btnCancelarUsuarios";
-            this.btnCancelarUsuarios.Size = new System.Drawing.Size(122, 41);
-            this.btnCancelarUsuarios.TabIndex = 74;
-            this.btnCancelarUsuarios.Text = "&Cancelar";
-            this.btnCancelarUsuarios.UseVisualStyleBackColor = true;
+            this.cmbSector.FormattingEnabled = true;
+            this.cmbSector.Location = new System.Drawing.Point(502, 156);
+            this.cmbSector.Name = "cmbSector";
+            this.cmbSector.Size = new System.Drawing.Size(192, 21);
+            this.cmbSector.TabIndex = 117;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(386, 159);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(52, 15);
+            this.label2.TabIndex = 116;
+            this.label2.Text = "Sector:";
             // 
             // label3
             // 
@@ -353,43 +355,56 @@
             this.label4.TabIndex = 102;
             this.label4.Text = "Legajo:";
             // 
-            // label2
+            // btnCancelarUsuarios
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(386, 159);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(52, 15);
-            this.label2.TabIndex = 116;
-            this.label2.Text = "Sector:";
+            this.btnCancelarUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelarUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnCancelarUsuarios.Image")));
+            this.btnCancelarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCancelarUsuarios.Location = new System.Drawing.Point(435, 38);
+            this.btnCancelarUsuarios.Name = "btnCancelarUsuarios";
+            this.btnCancelarUsuarios.Size = new System.Drawing.Size(122, 41);
+            this.btnCancelarUsuarios.TabIndex = 74;
+            this.btnCancelarUsuarios.Text = "&Cancelar";
+            this.btnCancelarUsuarios.UseVisualStyleBackColor = true;
             // 
-            // cmbSector
+            // btnEditarUsuarios
             // 
-            this.cmbSector.FormattingEnabled = true;
-            this.cmbSector.Location = new System.Drawing.Point(502, 156);
-            this.cmbSector.Name = "cmbSector";
-            this.cmbSector.Size = new System.Drawing.Size(192, 21);
-            this.cmbSector.TabIndex = 117;
+            this.btnEditarUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditarUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnEditarUsuarios.Image")));
+            this.btnEditarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnEditarUsuarios.Location = new System.Drawing.Point(312, 38);
+            this.btnEditarUsuarios.Name = "btnEditarUsuarios";
+            this.btnEditarUsuarios.Size = new System.Drawing.Size(122, 41);
+            this.btnEditarUsuarios.TabIndex = 73;
+            this.btnEditarUsuarios.Text = "&Editar";
+            this.btnEditarUsuarios.UseVisualStyleBackColor = true;
+            this.btnEditarUsuarios.Click += new System.EventHandler(this.btnEditarUsuarios_Click);
             // 
-            // cmbIsActivo
+            // btnGuardarUsuarios
             // 
-            this.cmbIsActivo.FormattingEnabled = true;
-            this.cmbIsActivo.Location = new System.Drawing.Point(501, 183);
-            this.cmbIsActivo.Name = "cmbIsActivo";
-            this.cmbIsActivo.Size = new System.Drawing.Size(192, 21);
-            this.cmbIsActivo.TabIndex = 119;
+            this.btnGuardarUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGuardarUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnGuardarUsuarios.Image")));
+            this.btnGuardarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnGuardarUsuarios.Location = new System.Drawing.Point(189, 38);
+            this.btnGuardarUsuarios.Name = "btnGuardarUsuarios";
+            this.btnGuardarUsuarios.Size = new System.Drawing.Size(122, 41);
+            this.btnGuardarUsuarios.TabIndex = 72;
+            this.btnGuardarUsuarios.Text = "&Guardar";
+            this.btnGuardarUsuarios.UseVisualStyleBackColor = true;
+            this.btnGuardarUsuarios.Click += new System.EventHandler(this.btnGuardarUsuarios_Click);
             // 
-            // label5
+            // btnNuevoUsuarios
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(385, 186);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(48, 15);
-            this.label5.TabIndex = 118;
-            this.label5.Text = "Activo:";
+            this.btnNuevoUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNuevoUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnNuevoUsuarios.Image")));
+            this.btnNuevoUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNuevoUsuarios.Location = new System.Drawing.Point(66, 38);
+            this.btnNuevoUsuarios.Name = "btnNuevoUsuarios";
+            this.btnNuevoUsuarios.Size = new System.Drawing.Size(122, 41);
+            this.btnNuevoUsuarios.TabIndex = 0;
+            this.btnNuevoUsuarios.Text = "&Nuevo";
+            this.btnNuevoUsuarios.UseVisualStyleBackColor = true;
+            this.btnNuevoUsuarios.Click += new System.EventHandler(this.btnNuevoUsuarios_Click);
             // 
             // FrmUsuarios
             // 
@@ -443,5 +458,6 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cmbIsActivo;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Button btnEliminarUsuarios;
     }
 }

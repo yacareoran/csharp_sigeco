@@ -362,15 +362,154 @@ namespace CapaDatos
             return DtResultado;
         }//fin metodo buscar 
 
+        // Método buscar por Legajo
+        public DataTable BuscarLegajo(int legajo)
+        {
+            DataTable DtResultado = new DataTable("usuario");
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    using (SqlCommand SqlCmd = new SqlCommand("spbuscar_usuario_legajo", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+                        SqlCmd.Parameters.Add("@legajo", SqlDbType.Int).Value = legajo;
 
-
-
-
-
-
-
-
+                        SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
+                        SqlDat.Fill(DtResultado);
+                    }
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+            }
+            return DtResultado;
         }
+
+        //se lo pone aqui por el nivel de conexion cn
+        public DataTable MostrarRoles()
+        {
+            DataTable DtResultado = new DataTable("roles");
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    using (SqlDataAdapter SqlDat = new SqlDataAdapter("SELECT id_roles, roles FROM roles ORDER BY roles ASC", SqlCon))
+                    {
+                        SqlDat.Fill(DtResultado);
+                    }
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+            }
+            return DtResultado;
+        }
+
+        //insertar con auditoria
+        public string InsertarCompleto(string nombreUsuario, string pasword, int dni, int rolesId, int legajo, int sectorId, byte activo, int usuarioEjecutorId)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("spinsertar_usuario", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlParameter ParId = new SqlParameter("@id_usuario", SqlDbType.Int) { Direction = ParameterDirection.Output };
+                        SqlCmd.Parameters.Add(ParId);
+
+                        SqlCmd.Parameters.Add("@nombre_usuario", SqlDbType.VarChar, 50).Value = nombreUsuario;
+                        SqlCmd.Parameters.Add("@pasword", SqlDbType.VarChar, 50).Value = pasword;
+                        SqlCmd.Parameters.Add("@dni", SqlDbType.Int).Value = dni;
+                        SqlCmd.Parameters.Add("@roles_id", SqlDbType.Int).Value = rolesId;
+                        SqlCmd.Parameters.Add("@legajo", SqlDbType.Int).Value = legajo;
+                        SqlCmd.Parameters.Add("@sectores_internos_id", SqlDbType.Int).Value = sectorId;
+                        SqlCmd.Parameters.Add("@activo", SqlDbType.TinyInt).Value = activo;
+                        SqlCmd.Parameters.Add("@usuario_ejecutor_id", SqlDbType.Int).Value = usuarioEjecutorId;
+
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
+        //Editar con auditoria completa
+        public string Editar(int idUsuario, string nombreUsuario, string pasword, int dni, int rolesId, int legajo, int sectorId, byte activo, int usuarioEjecutorId)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("speditar_usuario", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlCmd.Parameters.Add("@id_usuario", SqlDbType.Int).Value = idUsuario;
+                        SqlCmd.Parameters.Add("@nombre_usuario", SqlDbType.VarChar, 50).Value = nombreUsuario;
+                        SqlCmd.Parameters.Add("@pasword", SqlDbType.VarChar, 50).Value = pasword;
+                        SqlCmd.Parameters.Add("@dni", SqlDbType.Int).Value = dni;
+                        SqlCmd.Parameters.Add("@roles_id", SqlDbType.Int).Value = rolesId;
+                        SqlCmd.Parameters.Add("@legajo", SqlDbType.Int).Value = legajo;
+                        SqlCmd.Parameters.Add("@sectores_internos_id", SqlDbType.Int).Value = sectorId;
+                        SqlCmd.Parameters.Add("@activo", SqlDbType.TinyInt).Value = activo;
+                        SqlCmd.Parameters.Add("@usuario_ejecutor_id", SqlDbType.Int).Value = usuarioEjecutorId;
+
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
+        //Metodo eliminar o baja logica con auditoria
+        public string Eliminar(int idUsuario, int usuarioEjecutorId)
+        {
+            string rpta = "";
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("speliminar_usuario", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlCmd.Parameters.Add("@id_usuario", SqlDbType.Int).Value = idUsuario;
+                        SqlCmd.Parameters.Add("@usuario_ejecutor_id", SqlDbType.Int).Value = usuarioEjecutorId;
+
+                        SqlCmd.ExecuteNonQuery();
+                        rpta = "OK";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    rpta = ex.Message;
+                }
+            }
+            return rpta;
+        }
+
+
+    }
 
 
 
