@@ -141,6 +141,7 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
             doc.Add(titulo);
             doc.Add(new Paragraph(" "));
 
+
             // Cálculo matemático previo del precio estimado
             decimal precio_estimado = 0;
             foreach (DataRow filaDetalle in dDetallexPedido.Rows)
@@ -223,6 +224,7 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
             datosPedido.Add(new Chunk("Carácter de la Compra: " + reportes.Caracter_pedido + "\n", fuenteNormal));
             datosPedido.Add(new Chunk("Origen del Pedido: " + reportes.Sector + "\n", fuenteNormal));
             datosPedido.Add(new Chunk("Destino: " + reportes.Destino, fuenteNormal));
+            datosPedido.Add(new Chunk("Número de Transacción: " + reportes.Num_transaccion, fuenteNormal));
             PdfPCell celdaIzquierda = new PdfPCell(datosPedido);
             celdaIzquierda.Border = Rectangle.NO_BORDER;
             celdaIzquierda.HorizontalAlignment = Element.ALIGN_LEFT;
