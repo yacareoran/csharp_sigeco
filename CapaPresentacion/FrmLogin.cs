@@ -49,99 +49,136 @@ namespace CapaPresentacion
         }
 
         private void btnAcceder_Click(object sender, EventArgs e)
-        {//inicio login
+        {
+            string usuarioIngresado = this.txtUsuario.Text.Trim();
+            string paswordIngresado = this.txtPasword.Text.Trim();
+
+            if (string.IsNullOrEmpty(usuarioIngresado) || string.IsNullOrEmpty(paswordIngresado))
             {
-                DUsuario usuario = new DUsuario();
-                try
+                MessageBox.Show("Ingrese su Usuario y Contraseña para acceder al sistema.",
+                                "Datos Requeridos",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                this.txtUsuario.Focus();
+                return;
+            }
+
+            try
+            {
+                DataTable Datos = NUsuario.Login(usuarioIngresado, paswordIngresado);
+
+                if (Datos == null)
                 {
-                    DataTable Datos = NUsuario.Login(this.txtUsuario.Text, this.txtPasword.Text);
-                    if (Datos.Rows.Count == 0)
-                    {
-                        MessageBox.Show("El Usuario no existe o los datos estan mal ingresados", "Sistema Ventas - Dirección Industriales S.P.P.S", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        this.txtUsuario.Text = String.Empty;
-                        this.txtPasword.Text = String.Empty;
-                    }
-                    else
-                    {
-                        //instancia del formulario principal
-                        FrmPrincipal principal = new FrmPrincipal();
-                        principal.txtUsuario.Text = Datos.Rows[0]["nombre_usuario"].ToString();
-                        principal.txtSector.Text = Datos.Rows[0]["sector"].ToString();
-                        principal.txtIdUsuario.Text = Datos.Rows[0]["id_usuario"].ToString();
-                        principal.txtLegajoUsuario.Text = Datos.Rows[0]["legajo"].ToString();
-                        principal.txtIdSectoresInternos.Text = Datos.Rows[0]["sectores_internos_id"].ToString();
-                        int miSectoresInternos = Datos.Rows[0].Field<int>("sectores_internos_id");
-                        MessageBox.Show(Convert.ToString(miSectoresInternos));
-
-                        int idSectoresInternos = Datos.Rows[0].Field<int>("sectores_internos_id");
-
-                        switch (idSectoresInternos)
-                        {
-                            case 15:
-                                MessageBox.Show("Ingreso por porcesamiento de datos");
-                                principal.btnCompras.Enabled = false;
-                                principal.btnTransporte.Enabled = false;
-                                principal.btnContable.Enabled = false;
-                                principal.btnIndustriales.Enabled = false;
-                                principal.btnComunicaciones.Enabled = false;
-                                principal.btnIntendencia.Enabled = false;
-                                break;
-
-                            case 16:
-                                MessageBox.Show("Ingreso por Comunicaciones");
-                                
-                                break;
-
-                            case 17:
-                                MessageBox.Show("Ingreso por intendencia");
-                                principal.btnCompras.Enabled = false;
-                                principal.btnTransporte.Enabled = false;
-                                principal.btnContable.Enabled = false;
-                                principal.btnIndustriales.Enabled = false;
-                                principal.btnComunicaciones.Enabled = false;
-                                principal.btnProcesamiento.Enabled = false;
-                                break;
-                            
-                            case 18:
-                                MessageBox.Show("Ingreso por Transporte");
-                                principal.btnCompras.Enabled = false;
-                                principal.btnIntendencia.Enabled = false;
-                                principal.btnContable.Enabled = false;
-                                principal.btnIndustriales.Enabled = false;
-                                principal.btnComunicaciones.Enabled = false;
-                                principal.btnProcesamiento.Enabled = false;
-                                break;
-
-                            case 19:
-                                MessageBox.Show("Ingreso por Industriales");
-                                principal.btnCompras.Enabled = false;
-                                principal.btnTransporte.Enabled = false;
-                                principal.btnContable.Enabled = false;
-                                principal.btnIndustriales.Enabled = false;
-                                principal.btnComunicaciones.Enabled = false;
-                                principal.btnProcesamiento.Enabled = false;
-                                break;
-
-                            default: // El "si no es ninguno de los anteriores"
-                                MessageBox.Show("Estado desconocido.");
-                                break;
-                        }
-
-
-
-                        principal.StartPosition = FormStartPosition.CenterScreen;
-                        principal.Show();
-                        this.Hide();
-                    }
-                    
+                    MessageBox.Show("No se pudo conectar con la base de datos. Verifique la conexión de red.",
+                                    "Error de Conexión",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                    return;
                 }
-                catch (Exception ex)
+
+                if (Datos.Rows.Count == 0)
                 {
-                    MessageBox.Show("Falla en la conexion de red" + ex.Message);
-                    MessageBox.Show("El usuario es: " + " " + Convert.ToString(this.txtUsuario.Text) + " " + Convert.ToString(this.txtPasword.Text));
+                    MessageBox.Show("El Usuario no existe o los datos están mal ingresados.",
+                                    "Sistema SIGECO - S.P.P.S",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                    this.txtUsuario.Text = string.Empty;
+                    this.txtPasword.Text = string.Empty;
+                    this.txtUsuario.Focus();
+                    return;
                 }
+
+                // VALIDACIÓN CRÍTICA DE BAJA LÓGICA: Si activo == 0, bloqueamos el acceso
+                byte activo = Convert.ToByte(Datos.Rows[0]["activo"]);
+                if (activo == 0)
+                {
+                    MessageBox.Show($"El usuario \"{usuarioIngresado}\" se encuentra DADO DE BAJA (Inactivo) y no tiene permiso para ingresar al sistema.\n\nComuníquese con el Administrador.",
+                                    "Acceso Denegado - Usuario Inactivo",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Stop);
+                    this.txtUsuario.Text = string.Empty;
+                    this.txtPasword.Text = string.Empty;
+                    this.txtUsuario.Focus();
+                    return;
+                }
+
+                // Si está activo (activo == 1), abrimos FrmPrincipal normalmente
+                FrmPrincipal principal = new FrmPrincipal();
+                principal.txtUsuario.Text = Datos.Rows[0]["nombre_usuario"].ToString();
+                principal.txtSector.Text = Datos.Rows[0]["sector"].ToString();
+                principal.txtIdUsuario.Text = Datos.Rows[0]["id_usuario"].ToString();
+                principal.txtLegajoUsuario.Text = Datos.Rows[0]["legajo"].ToString();
+                principal.txtIdSectoresInternos.Text = Datos.Rows[0]["sectores_internos_id"].ToString();
+
+                int idSectoresInternos = Datos.Rows[0].Field<int>("sectores_internos_id");
+
+                switch (idSectoresInternos)
+                {
+                    case 15:
+                        MessageBox.Show("Ingreso por Procesamiento de Datos");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
+                        break;
+
+                    case 16:
+                        MessageBox.Show("Ingreso por Comunicaciones");
+                        break;
+
+                    case 17:
+                        MessageBox.Show("Ingreso por Intendencia");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnUsuarios.Enabled=false;
+                        break;
+
+                    case 18:
+                        MessageBox.Show("Ingreso por Transporte");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
+                        break;
+
+                    case 19:
+                        MessageBox.Show("Ingreso por Industriales");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
+                        break;
+
+                    default:
+                        break;
+                }
+
+                principal.StartPosition = FormStartPosition.CenterScreen;
+                principal.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al intentar iniciar sesión: " + ex.Message,
+                                "Error del Sistema",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
             }
         }
+
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {

@@ -294,7 +294,6 @@
 
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnUsuarios;
         public System.Windows.Forms.TextBox txtUsuario;
         public System.Windows.Forms.TextBox txtSector;
         public System.Windows.Forms.TextBox txtIdUsuario;
@@ -310,5 +309,6 @@
         private System.Windows.Forms.Label label2;
         private BarraTituloRibbon barraTituloRibbon1;
         public System.Windows.Forms.Button btnProcesamientoDatos;
+        public System.Windows.Forms.Button btnUsuarios;
     }
 }
