@@ -682,6 +682,41 @@ namespace CapaDatos
             return DtResultado;
         }//fin metodo buscar por Nota de Pedido
 
+        //Metodo para mostrar numero de nota en la grilla de asignacion de numero de notas
+        public string ObtenerProximoNumeroNota()
+        {
+            string proximoNumero = "";
+            SqlConnection SqlCon = new SqlConnection();
+            try
+            {
+                SqlCon.ConnectionString = Conexion.Cn;
+                SqlCon.Open();
+                SqlCommand SqlCmd = new SqlCommand();
+                SqlCmd.Connection = SqlCon;
+                SqlCmd.CommandType = CommandType.StoredProcedure;
+                SqlCmd.CommandText = "sp_ObtenerProximoNumeroNota";
+
+                object resultado = SqlCmd.ExecuteScalar();
+                if (resultado != null && resultado != DBNull.Value)
+                {
+                    proximoNumero = resultado.ToString();
+                }
+            }
+            catch (Exception)
+            {
+                proximoNumero = "";
+            }
+            finally
+            {
+                if (SqlCon.State == ConnectionState.Open)
+                {
+                    SqlCon.Close();
+                }
+            }
+            return proximoNumero;
+        }
+
+
         // Método buscar por Nota de Pedido
         public DataTable BuscarPedidoxNotaPedido(DPedido Pedido)
         {
@@ -770,8 +805,37 @@ namespace CapaDatos
         return rpta;
      }
 
-    //fin metodo editar
+        //fin metodo editar
 
+        //Metodo buscar pedido por numero de transaccion para asignar numero de notas
+        public DataTable BuscarPorTransaccion(int numTransaccion)
+        {
+            DataTable DtResultado = new DataTable("pedido");
+            SqlConnection SqlCon = new SqlConnection();
+            try
+            {
+                SqlCon.ConnectionString = Conexion.Cn;
+                SqlCommand SqlCmd = new SqlCommand();
+                SqlCmd.Connection = SqlCon;
+                SqlCmd.CommandType = CommandType.StoredProcedure;
+                SqlCmd.CommandText = "spbuscar_pedido_transaccion";
+
+                SqlParameter ParTransaccion = new SqlParameter();
+                ParTransaccion.ParameterName = "@num_transaccion";
+                ParTransaccion.SqlDbType = SqlDbType.Int;
+                ParTransaccion.Value = numTransaccion;
+                SqlCmd.Parameters.Add(ParTransaccion);
+
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
+                SqlDat.Fill(DtResultado);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+            return DtResultado;
+        }
+        //fin metodo buscar pedido 
 
         public DataTable BuscarxFechas(DPedido Pedido)
         {//inicio buscar

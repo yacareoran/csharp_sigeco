@@ -63,6 +63,8 @@
             this.dgvPedidos.Name = "dgvPedidos";
             this.dgvPedidos.Size = new System.Drawing.Size(992, 265);
             this.dgvPedidos.TabIndex = 2;
+            this.dgvPedidos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPedidos_CellClick);
+            this.dgvPedidos.SelectionChanged += new System.EventHandler(this.dgvPedidos_SelectionChanged);
             // 
             // btnBuscarNumeroTransaccion
             // 
@@ -72,6 +74,7 @@
             this.btnBuscarNumeroTransaccion.TabIndex = 3;
             this.btnBuscarNumeroTransaccion.Text = "Buscar";
             this.btnBuscarNumeroTransaccion.UseVisualStyleBackColor = true;
+            this.btnBuscarNumeroTransaccion.Click += new System.EventHandler(this.btnBuscarNumeroTransaccion_Click);
             // 
             // txtNumeroNota
             // 

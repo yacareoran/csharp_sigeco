@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using CapaDatos;
+using System.Data.SqlClient;
 
 namespace CapaNegocio
 {
@@ -210,6 +211,18 @@ namespace CapaNegocio
         }
         // Fin método asignar número de nota
 
+        //metodo para mostrar numero de nota en la grilla de asignación de numero de notas
+        public static string ObtenerProximoNumeroNota()
+        {
+            return new DPedido().ObtenerProximoNumeroNota();
+        }
+
+        //metodo buscar por numero de transaccion
+        public static DataTable BuscarPorTransaccion(int numTransaccion)
+        {
+            return new DPedido().BuscarPorTransaccion(numTransaccion);
+        }
+        //fin metodo buscar pedido por numero de transaccion
 
         //metodo retornar numero maximo para expedientes
         public static int BuscarMaximoNumeroExpediente()

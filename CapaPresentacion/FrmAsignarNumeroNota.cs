@@ -72,12 +72,19 @@ namespace CapaPresentacion
                         col.HeaderText = "N° Transacción";
                         col.DisplayIndex = 1;
                     }
+                    else if (nombreColumna == "numero_nota")
+                    {
+                        col.Visible = true;
+                        col.Width = 130;
+                        col.HeaderText = "N° Nota";
+                        col.DisplayIndex = 2;
+                    }
                     else if (nombreColumna == "pedido")
                     {
                         col.Visible = true;
-                        col.Width = 850;
+                        col.Width = 720;
                         col.HeaderText = "Concepto";
-                        col.DisplayIndex = 2;
+                        col.DisplayIndex = 3;
                     }
                 }
             }
@@ -240,5 +247,185 @@ namespace CapaPresentacion
                 }
             }
         }
+        private void SugerirProximoNumeroNota()
+        {
+            this.txtNumeroNota.Text = NPedido.ObtenerProximoNumeroNota();
+        }
+
+        private void dgvPedidos_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || this.dgvPedidos.CurrentRow == null)
+                return;
+
+            string notaExistente = "";
+            if (this.dgvPedidos.Columns.Contains("numero_nota") &&
+                this.dgvPedidos.CurrentRow.Cells["numero_nota"].Value != null)
+            {
+                notaExistente = this.dgvPedidos.CurrentRow.Cells["numero_nota"].Value.ToString().Trim();
+            }
+
+            if (!string.IsNullOrEmpty(notaExistente) && !notaExistente.Equals("SIN ASIGNAR", StringComparison.OrdinalIgnoreCase))
+            {
+                // El pedido YA tiene número de nota: lo mostramos y bloqueamos para no pisar el correlativo
+                this.txtNumeroNota.Text = notaExistente;
+                this.txtNumeroNota.ReadOnly = true;
+                this.btnAsignarNumeroNota.Enabled = false;
+            }
+            else
+            {
+                // El pedido NO tiene número de nota: habilitamos y sugerimos el próximo correlativo disponible
+                this.txtNumeroNota.ReadOnly = false;
+                this.btnAsignarNumeroNota.Enabled = true;
+                this.SugerirProximoNumeroNota();
+            }
+        }
+
+        private void FormatearGrillaPedidos(DataTable dt)
+        {
+            this.dgvPedidos.DataSource = dt;
+
+            // 1. Ocultamos todas las columnas primero
+            foreach (DataGridViewColumn col in this.dgvPedidos.Columns)
+            {
+                col.Visible = false;
+            }
+
+            // 2. Mostramos y ordenamos las 4 columnas principales
+            foreach (DataGridViewColumn col in this.dgvPedidos.Columns)
+            {
+                string nombreColumna = col.Name.ToLower();
+
+                if (nombreColumna == "id_pedido")
+                {
+                    col.Visible = true;
+                    col.Width = 60;
+                    col.HeaderText = "ID";
+                    col.DisplayIndex = 0;
+                }
+                else if (nombreColumna == "num_transaccion")
+                {
+                    col.Visible = true;
+                    col.Width = 110;
+                    col.HeaderText = "N° Transacción";
+                    col.DisplayIndex = 1;
+                }
+                else if (nombreColumna == "numero_nota")
+                {
+                    col.Visible = true;
+                    col.Width = 130;
+                    col.HeaderText = "N° Nota";
+                    col.DisplayIndex = 2;
+                }
+                else if (nombreColumna == "pedido")
+                {
+                    col.Visible = true;
+                    col.Width = 720;
+                    col.HeaderText = "Concepto";
+                    col.DisplayIndex = 3;
+                }
+
+                this.dgvPedidos.ClearSelection();
+                this.txtNumeroNota.Clear();
+                this.txtNumeroNota.ReadOnly = false;
+                this.btnAsignarNumeroNota.Enabled = true;
+
+            }
+        }
+
+        private void btnBuscarNumeroTransaccion_Click(object sender, EventArgs e)
+        {
+            
+                string textoTransaccion = this.txtBuscar.Text.Trim();
+
+                if (string.IsNullOrEmpty(textoTransaccion))
+                {
+                    MessageBox.Show("Ingrese el Número de Transacción que desea buscar.",
+                                    "Dato Requerido",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                    this.txtBuscar.Focus();
+                    return;
+                }
+
+                if (!int.TryParse(textoTransaccion, out int numTransaccion) || numTransaccion <= 0)
+                {
+                    MessageBox.Show("El Número de Transacción debe ser un valor numérico válido.",
+                                    "Formato Inválido",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                    this.txtBuscar.SelectAll();
+                    this.txtBuscar.Focus();
+                    return;
+                }
+
+                try
+                {
+                    DataTable dt = NPedido.BuscarPorTransaccion(numTransaccion);
+
+                    if (dt == null)
+                    {
+                        MessageBox.Show("Error al consultar la base de datos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    this.FormatearGrillaPedidos(dt);
+
+                    if (dt.Rows.Count == 0)
+                    {
+                        MessageBox.Show($"No se encontró ningún pedido con el Número de Transacción {numTransaccion}.",
+                                        "Sin Resultados",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Information);
+                        this.txtBuscar.SelectAll();
+                        this.txtBuscar.Focus();
+                    }
+                    else
+                    {
+                        // Disparamos automáticamente el chequeo de nota de la fila encontrada
+                        this.dgvPedidos_CellClick(this.dgvPedidos, new DataGridViewCellEventArgs(0, 0));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ocurrió un error al buscar por transacción: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            
+
+        }
+               
+        private void dgvPedidos_SelectionChanged(object sender, EventArgs e)
+        {
+            if (this.dgvPedidos.CurrentRow == null || this.dgvPedidos.SelectedRows.Count == 0)
+            {
+                this.txtNumeroNota.Clear();
+                this.txtNumeroNota.ReadOnly = false;
+                this.btnAsignarNumeroNota.Enabled = true;
+                return;
+            }
+
+            string notaExistente = "";
+            if (this.dgvPedidos.Columns.Contains("numero_nota") &&
+                this.dgvPedidos.CurrentRow.Cells["numero_nota"].Value != null)
+            {
+                notaExistente = this.dgvPedidos.CurrentRow.Cells["numero_nota"].Value.ToString().Trim();
+            }
+
+            if (!string.IsNullOrEmpty(notaExistente) && !notaExistente.Equals("SIN ASIGNAR", StringComparison.OrdinalIgnoreCase))
+            {
+                // El pedido seleccionado YA tiene número de nota: lo mostramos y bloqueamos el botón
+                this.txtNumeroNota.Text = notaExistente;
+                this.txtNumeroNota.ReadOnly = true;
+                this.btnAsignarNumeroNota.Enabled = false;
+            }
+            else
+            {
+                // El pedido seleccionado NO tiene número de nota: limpiamos el número anterior y sugerimos el próximo correlativo
+                this.txtNumeroNota.Clear();
+                this.txtNumeroNota.ReadOnly = false;
+                this.btnAsignarNumeroNota.Enabled = true;
+                this.SugerirProximoNumeroNota();
+            }
+        }
+
     }
 }
