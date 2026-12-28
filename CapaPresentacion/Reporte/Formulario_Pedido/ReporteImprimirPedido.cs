@@ -223,7 +223,7 @@ namespace CapaPresentacion.Reporte.Formulario_Pedido
             Paragraph datosPedido = new Paragraph();
             datosPedido.Add(new Chunk("Carácter de la Compra: " + reportes.Caracter_pedido + "\n", fuenteNormal));
             datosPedido.Add(new Chunk("Origen del Pedido: " + reportes.Sector + "\n", fuenteNormal));
-            datosPedido.Add(new Chunk("Destino: " + reportes.Destino, fuenteNormal));
+            datosPedido.Add(new Chunk("Destino: " + reportes.Destino + "\n", fuenteNormal));
             datosPedido.Add(new Chunk("Número de Transacción: " + reportes.Num_transaccion, fuenteNormal));
             PdfPCell celdaIzquierda = new PdfPCell(datosPedido);
             celdaIzquierda.Border = Rectangle.NO_BORDER;

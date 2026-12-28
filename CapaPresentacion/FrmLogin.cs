@@ -127,6 +127,13 @@ namespace CapaPresentacion
 
                     case 16:
                         MessageBox.Show("Ingreso por Comunicaciones");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
                         break;
 
                     case 17:

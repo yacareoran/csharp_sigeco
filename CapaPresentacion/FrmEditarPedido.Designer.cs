@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmEditarPedido));
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnEliminarRenglon = new System.Windows.Forms.Button();
             this.btnAgregarRenglon = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
@@ -52,7 +53,6 @@
             this.txtLegajo = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.txtPrecioTotalEstimado = new System.Windows.Forms.TextBox();
-            this.btnEliminarRenglon = new System.Windows.Forms.Button();
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetalles)).BeginInit();
@@ -95,6 +95,16 @@
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Modificar Encabezado";
+            // 
+            // btnEliminarRenglon
+            // 
+            this.btnEliminarRenglon.Location = new System.Drawing.Point(1076, 100);
+            this.btnEliminarRenglon.Name = "btnEliminarRenglon";
+            this.btnEliminarRenglon.Size = new System.Drawing.Size(151, 28);
+            this.btnEliminarRenglon.TabIndex = 13;
+            this.btnEliminarRenglon.Text = "Eliminar Renglón";
+            this.btnEliminarRenglon.UseVisualStyleBackColor = true;
+            this.btnEliminarRenglon.Click += new System.EventHandler(this.btnEliminarRenglon_Click);
             // 
             // btnAgregarRenglon
             // 
@@ -293,16 +303,6 @@
             this.txtPrecioTotalEstimado.Name = "txtPrecioTotalEstimado";
             this.txtPrecioTotalEstimado.Size = new System.Drawing.Size(208, 29);
             this.txtPrecioTotalEstimado.TabIndex = 4;
-            // 
-            // btnEliminarRenglon
-            // 
-            this.btnEliminarRenglon.Location = new System.Drawing.Point(1076, 100);
-            this.btnEliminarRenglon.Name = "btnEliminarRenglon";
-            this.btnEliminarRenglon.Size = new System.Drawing.Size(151, 28);
-            this.btnEliminarRenglon.TabIndex = 13;
-            this.btnEliminarRenglon.Text = "Eliminar Renglón";
-            this.btnEliminarRenglon.UseVisualStyleBackColor = true;
-            this.btnEliminarRenglon.Click += new System.EventHandler(this.btnEliminarRenglon_Click);
             // 
             // barraTituloRibbon1
             // 
