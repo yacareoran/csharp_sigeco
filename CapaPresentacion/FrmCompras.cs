@@ -50,8 +50,9 @@ namespace CapaPresentacion
 
         private void btnModificarEncabezadoNotaPedido_Click(object sender, EventArgs e)
         {
-            //FrmModificarEncabezadoNotaPedido modificarEncabezadoNotaPedido = new FrmModificarEncabezadoNotaPedido();
-            //NavegadorPanel.Abrir(modificarEncabezadoNotaPedido, this.panelContenedor, ref formularioActivo);
+            FrmSectoresInternos sectoresInternos = new FrmSectoresInternos();
+            NavegadorPanel.Abrir(sectoresInternos, this.panelContenedor, ref formularioActivo);
+            EstiloRibbon.MarcarBotonActivo(this.panel2, (Button)sender);
         }
 
         private void btnModificarNotaPedido_Click(object sender, EventArgs e)

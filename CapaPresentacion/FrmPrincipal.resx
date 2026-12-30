@@ -634,7 +634,7 @@
   <data name="btnProcesamientoDatos.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB0AAAAdCAYAAABWk2cPAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAAArpJREFUSEvVVr1LelEYvoFYg046BtEQiVCOLkI09yUY7jZKo0NLg4IOIkUfUNHU
+        vQAADr0BR/uQrQAAArpJREFUSEvVVr1LelEYvoFYg046BtEQiVCOLkI09yUY7jZKo0NLg4IOIkUfUNHU
         JIGJg0vQf9BeJlpSIvldiunUW+/7O/d6r+ckajb8Hng8975fj/eee857JBAglUqB2+0GSZJG4vT0NJyf
         n7NqPDjRl5cXYaFBOTExoVzv7Oywqlpwon6/nxKWlpYgFotBPB6Hq6urgZlMJiEQCCjClUqFVe6CE11Z
         WaHgw8NDZhkeT09PimixWGTWLjjRtbW1X4ve398roqVSiVm74ETX19cp+ODggFmGx93d3X8g6nQ6Kfj4
@@ -652,7 +652,7 @@
   <data name="btnTesoreria.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADMAAAA0CAYAAAAnpACSAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wgAADsIBFShKgAAAFd1JREFUaEPVWWd0VdeVVmatyZpkJpnJOI49JTMrTjxOYsc4tnENxqaNGyWAwRQV
+        wQAADsEBuJFr7QAAFd1JREFUaEPVWWd0VdeVVmatyZpkJpnJOI49JTMrTjxOYsc4tnENxqaNGyWAwRQV
         igRICFQRiI4QSEIFISQhiqnCFIMJ1aZ4DI5twFgGgUCiFwnUpSfpFT096ZvvO1dXiGKv+TUrOevtde+5
         55x993d2OXvf59fS0oJbt26hoaEBai6XC+Xl5XA6naav51VVVXC73aZfV1dn+lrn8/lQXV2N2tpatLW1
         mTl1tTVo8zWbubfKHTh28joOH7uK08UVcDS40ezWe1rNuHhVVFSgtbXVrBcf8RZf8dd9fX29GfN4PKZ/
@@ -751,7 +751,7 @@
   <data name="btnDireccion.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAD8AAAA8CAYAAADRy2JxAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wQAADsEBuJFr7QAAGYdJREFUaEO1WwdYlEfzx4KiJvaGnQiCiAKxYA1CxG7sGmtMYgV774pSRaQIdsWG
+        wAAADsABataJCQAAGYdJREFUaEO1WwdYlEfzx4KiJvaGnQiCiAKxYA1CxG7sGmtMYgV774pSRaQIdsWG
         qLFQxAaIQZHeERFE7LEkJnb9Yr7ff2de9jyOQ5L/F+d55rn39mZn97dlZnb2PR37mXNB9Pr1a7x58+aT
         MOl+9+4dt1MWvX379pP3hYhw61ABdexTNfjq1Stu7K+//kJwcDC8vb3h6+tbgn18fBAWFob//ve/zFRP
         m77/leVE0LPOpwZOoP/880/06tULOjo6ZXLv3r15sKjOpx4AnU8FnPQSE/Xt25eB1WvUBDPXuWPRBl/M
@@ -866,7 +866,7 @@
   <data name="btnTeneduriaLibros.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADEAAABACAIAAAA8gAgvAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wgAADsIBFShKgAAAEtxJREFUaEPFWQdYFNcWHkBhKYKAVGmiVAUEQzQYIhbUKFFYelnYpSpLEVBCFKkW
+        wQAADsEBuJFr7QAAEtxJREFUaEPFWQdYFNcWHkBhKYKAVGmiVAUEQzQYIhbUKFFYelnYpSpLEVBCFKkW
         7PW9FwsdkSJqTFS6tKWJIiqgPhKNolijxmgIbd4/OyvNEvO+fOZ+55vvzJ1z7/nn3P+ee3aW6Ovr6+/v
         v37jRm5+QU7esaN5+VnZOUeO5uYdOw4988jR7Nw86OhBP3pgBgWSm38MAoVvUDDcmDbIyT9G60dycmFJ
         zzzKGLNl5+SlZWQWFpV0dPzY29vb3d1NDAwMOLm4EgShKEZMlCRUB0XiHfpb5V3Gbx04rBMeFcQIBQYh

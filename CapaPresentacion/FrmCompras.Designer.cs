@@ -42,8 +42,8 @@
             this.txtSectoresInternos = new System.Windows.Forms.TextBox();
             this.txtIdUsuario = new System.Windows.Forms.TextBox();
             this.txtLegajoUsuario = new System.Windows.Forms.TextBox();
-            this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.panelContenedor = new System.Windows.Forms.Panel();
+            this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -136,7 +136,7 @@
             this.btnModificarEncabezadoNotaPedido.Name = "btnModificarEncabezadoNotaPedido";
             this.btnModificarEncabezadoNotaPedido.Size = new System.Drawing.Size(231, 23);
             this.btnModificarEncabezadoNotaPedido.TabIndex = 12;
-            this.btnModificarEncabezadoNotaPedido.Text = "Modificar Encabezado de Notas de Pedido";
+            this.btnModificarEncabezadoNotaPedido.Text = "Administrar Sectores Internos";
             this.btnModificarEncabezadoNotaPedido.UseVisualStyleBackColor = true;
             this.btnModificarEncabezadoNotaPedido.Visible = false;
             this.btnModificarEncabezadoNotaPedido.Click += new System.EventHandler(this.btnModificarEncabezadoNotaPedido_Click);
@@ -189,14 +189,6 @@
             this.txtLegajoUsuario.Size = new System.Drawing.Size(19, 20);
             this.txtLegajoUsuario.TabIndex = 16;
             // 
-            // barraTituloRibbon1
-            // 
-            this.barraTituloRibbon1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 28);
-            this.barraTituloRibbon1.Name = "barraTituloRibbon1";
-            this.barraTituloRibbon1.Size = new System.Drawing.Size(1627, 58);
-            this.barraTituloRibbon1.TabIndex = 17;
-            // 
             // panelContenedor
             // 
             this.panelContenedor.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -204,6 +196,14 @@
             this.panelContenedor.Name = "panelContenedor";
             this.panelContenedor.Size = new System.Drawing.Size(1627, 746);
             this.panelContenedor.TabIndex = 18;
+            // 
+            // barraTituloRibbon1
+            // 
+            this.barraTituloRibbon1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barraTituloRibbon1.Location = new System.Drawing.Point(0, 28);
+            this.barraTituloRibbon1.Name = "barraTituloRibbon1";
+            this.barraTituloRibbon1.Size = new System.Drawing.Size(1627, 58);
+            this.barraTituloRibbon1.TabIndex = 17;
             // 
             // FrmCompras
             // 

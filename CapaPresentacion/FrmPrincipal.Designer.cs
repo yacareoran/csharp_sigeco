@@ -113,7 +113,7 @@
             this.btnProcesamiento.Name = "btnProcesamiento";
             this.btnProcesamiento.Size = new System.Drawing.Size(147, 64);
             this.btnProcesamiento.TabIndex = 3;
-            this.btnProcesamiento.Text = "          Cargar Pedidos";
+            this.btnProcesamiento.Text = "          Rendiciones Generales";
             this.btnProcesamiento.UseVisualStyleBackColor = false;
             this.btnProcesamiento.Click += new System.EventHandler(this.btnProcesamiento_Click);
             // 

@@ -161,6 +161,12 @@
     <Compile Include="FrmProcesamieto.Designer.cs">
       <DependentUpon>FrmProcesamieto.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmSectoresInternos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSectoresInternos.Designer.cs">
+      <DependentUpon>FrmSectoresInternos.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmSeguimientoExpedientes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -254,6 +260,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmProcesamieto.resx">
       <DependentUpon>FrmProcesamieto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSectoresInternos.resx">
+      <DependentUpon>FrmSectoresInternos.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSeguimientoExpedientes.resx">
       <DependentUpon>FrmSeguimientoExpedientes.cs</DependentUpon>
