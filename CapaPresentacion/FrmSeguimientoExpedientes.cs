@@ -43,8 +43,45 @@ namespace CapaPresentacion
             EstiloGrilla.Aplicar(this.dgvExpedientes);
             EstiloGrilla.Aplicar(this.dgvTrazabilidadExpedientes);
             this.MostrarExpedientes();
+
+            EstiloGrilla.Aplicar(this.dgvExpedientes);
+            EstiloGrilla.Aplicar(this.dgvTrazabilidadExpedientes);
+
+            // Conectamos el pintado automático de filas pendientes de recepción
+            this.dgvExpedientes.RowPrePaint -= this.dgvExpedientes_RowPrePaint;
+            this.dgvExpedientes.RowPrePaint += this.dgvExpedientes_RowPrePaint;
+
+            this.MostrarExpedientes();
+
+
         }
 
+        //metodo para pintar de naranja los expedientes pendientes de recepción
+        private void dgvExpedientes_RowPrePaint(object sender, DataGridViewRowPrePaintEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow fila = this.dgvExpedientes.Rows[e.RowIndex];
+
+            if (this.dgvExpedientes.Columns.Contains("Pendiente_Recepcion") &&
+                fila.Cells["Pendiente_Recepcion"].Value != null &&
+                fila.Cells["Pendiente_Recepcion"].Value != DBNull.Value)
+            {
+                int pendiente = Convert.ToInt32(fila.Cells["Pendiente_Recepcion"].Value);
+                if (pendiente == 1)
+                {
+                    // Naranja suave para los expedientes pendientes de recibir en esta oficina
+                    fila.DefaultCellStyle.BackColor = Color.FromArgb(255, 224, 178);
+                    fila.DefaultCellStyle.ForeColor = Color.Black;
+                }
+                else
+                {
+                    fila.DefaultCellStyle.BackColor = Color.White;
+                    fila.DefaultCellStyle.ForeColor = Color.Black;
+                }
+            }
+        }
+        //fin metodo
         private void LlenarComboSectoresInternos()
         {
             this.cmbSectoresInternos.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -79,9 +116,15 @@ namespace CapaPresentacion
         // Cargar todos los expedientes al abrir el formulario (en FrmSeguimientoExpedientes_Load)
         private void MostrarExpedientes()
         {
-            this.dgvExpedientes.DataSource = NExpedientes.BuscarExpedientexCaratula("");
+            int idSectorUsuario = this.ObtenerSectorUsuario();
+            this.dgvExpedientes.DataSource = NExpedientes.BuscarExpedientexCaratula("", idSectorUsuario);
             OcultarColumnasExpedientes();
         }
+        //private void MostrarExpedientes()
+        //{
+        //    this.dgvExpedientes.DataSource = NExpedientes.BuscarExpedientexCaratula("");
+        //    OcultarColumnasExpedientes();
+        //}
 
         private void OcultarColumnasExpedientes()
         {
@@ -118,6 +161,16 @@ namespace CapaPresentacion
                 MostrarTrazabilidad(idExp);
             }
         }
+
+
+        //nuevos metodos para mostrar solo lo que cada unidad tiene que visualizar en la grillaa
+        private int ObtenerSectorUsuario()
+        {
+            int.TryParse(this.txtIdSectoresInternos.Text, out int idSector);
+            return idSector;
+        }
+
+       //fin nuevois metodos
 
         private void MostrarTrazabilidad(int expedienteId)
         {

@@ -59,6 +59,7 @@ namespace CapaPresentacion
             {
                 this.cmbSectorIniciador.SelectedValue = idSectorSesion;
             }
+                       
         }
 
 
@@ -697,21 +698,24 @@ namespace CapaPresentacion
         }
 
 
-
         private void btnGenerarExpediente_Click(object sender, EventArgs e)
         {
-            NPedido pedido = new NPedido();
-            int numero = NPedido.BuscarMaximoNumeroExpediente();
-            if (numero >= 0)
+            int maxActual = NExpedientes.ObtenerNumeroMaximoExpedientes();
+
+            if (maxActual >= 0)
             {
-                numero = numero + 1;
-                this.lblExpedienteInterno.Text = Convert.ToString("04") + "-" + Convert.ToString(numero);
+                int siguiente = maxActual + 1;
+                this.lblExpedienteInterno.Text = $"04-{siguiente}";
             }
             else
             {
-                MessageBox.Show("maximo numero para expedioentre interno " + " " + numero);
-            }  
+                MessageBox.Show("No se pudo obtener el número máximo de expediente interno desde la base de datos.",
+                                "Error de Consulta",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
         }
+
 
         private void btnGuardarExpediente_Click(object sender, EventArgs e)
         {

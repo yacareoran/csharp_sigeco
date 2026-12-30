@@ -47,6 +47,9 @@
             this.label2 = new System.Windows.Forms.Label();
             this.barraTituloRibbon1 = new CapaPresentacion.BarraTituloRibbon();
             this.btnProcesamientoDatos = new System.Windows.Forms.Button();
+            this.btnTesoreria = new System.Windows.Forms.Button();
+            this.btnDireccion = new System.Windows.Forms.Button();
+            this.btnTeneduriaLibros = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -76,7 +79,7 @@
             this.btnUsuarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUsuarios.Image = ((System.Drawing.Image)(resources.GetObject("btnUsuarios.Image")));
             this.btnUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnUsuarios.Location = new System.Drawing.Point(148, 145);
+            this.btnUsuarios.Location = new System.Drawing.Point(148, 118);
             this.btnUsuarios.Name = "btnUsuarios";
             this.btnUsuarios.Size = new System.Drawing.Size(150, 64);
             this.btnUsuarios.TabIndex = 1;
@@ -91,7 +94,7 @@
             this.btnCompras.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCompras.Image = ((System.Drawing.Image)(resources.GetObject("btnCompras.Image")));
             this.btnCompras.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCompras.Location = new System.Drawing.Point(302, 145);
+            this.btnCompras.Location = new System.Drawing.Point(302, 118);
             this.btnCompras.Name = "btnCompras";
             this.btnCompras.Size = new System.Drawing.Size(150, 64);
             this.btnCompras.TabIndex = 2;
@@ -106,7 +109,7 @@
             this.btnProcesamiento.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnProcesamiento.Image = ((System.Drawing.Image)(resources.GetObject("btnProcesamiento.Image")));
             this.btnProcesamiento.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnProcesamiento.Location = new System.Drawing.Point(457, 145);
+            this.btnProcesamiento.Location = new System.Drawing.Point(457, 118);
             this.btnProcesamiento.Name = "btnProcesamiento";
             this.btnProcesamiento.Size = new System.Drawing.Size(147, 64);
             this.btnProcesamiento.TabIndex = 3;
@@ -121,7 +124,7 @@
             this.btnIndustriales.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIndustriales.Image = ((System.Drawing.Image)(resources.GetObject("btnIndustriales.Image")));
             this.btnIndustriales.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnIndustriales.Location = new System.Drawing.Point(148, 215);
+            this.btnIndustriales.Location = new System.Drawing.Point(148, 188);
             this.btnIndustriales.Name = "btnIndustriales";
             this.btnIndustriales.Size = new System.Drawing.Size(150, 64);
             this.btnIndustriales.TabIndex = 4;
@@ -136,7 +139,7 @@
             this.btnIntendencia.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIntendencia.Image = ((System.Drawing.Image)(resources.GetObject("btnIntendencia.Image")));
             this.btnIntendencia.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnIntendencia.Location = new System.Drawing.Point(302, 215);
+            this.btnIntendencia.Location = new System.Drawing.Point(302, 188);
             this.btnIntendencia.Name = "btnIntendencia";
             this.btnIntendencia.Size = new System.Drawing.Size(150, 64);
             this.btnIntendencia.TabIndex = 5;
@@ -151,7 +154,7 @@
             this.btnContable.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnContable.Image = ((System.Drawing.Image)(resources.GetObject("btnContable.Image")));
             this.btnContable.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnContable.Location = new System.Drawing.Point(457, 215);
+            this.btnContable.Location = new System.Drawing.Point(457, 188);
             this.btnContable.Name = "btnContable";
             this.btnContable.Size = new System.Drawing.Size(146, 63);
             this.btnContable.TabIndex = 6;
@@ -197,7 +200,7 @@
             this.btnTransporte.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTransporte.Image = ((System.Drawing.Image)(resources.GetObject("btnTransporte.Image")));
             this.btnTransporte.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnTransporte.Location = new System.Drawing.Point(148, 285);
+            this.btnTransporte.Location = new System.Drawing.Point(148, 258);
             this.btnTransporte.Name = "btnTransporte";
             this.btnTransporte.Size = new System.Drawing.Size(150, 63);
             this.btnTransporte.TabIndex = 11;
@@ -211,7 +214,7 @@
             this.btnComunicaciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnComunicaciones.Image = ((System.Drawing.Image)(resources.GetObject("btnComunicaciones.Image")));
             this.btnComunicaciones.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnComunicaciones.Location = new System.Drawing.Point(302, 285);
+            this.btnComunicaciones.Location = new System.Drawing.Point(302, 258);
             this.btnComunicaciones.Name = "btnComunicaciones";
             this.btnComunicaciones.Size = new System.Drawing.Size(150, 63);
             this.btnComunicaciones.TabIndex = 12;
@@ -251,18 +254,63 @@
             this.btnProcesamientoDatos.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnProcesamientoDatos.Image = ((System.Drawing.Image)(resources.GetObject("btnProcesamientoDatos.Image")));
             this.btnProcesamientoDatos.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnProcesamientoDatos.Location = new System.Drawing.Point(458, 285);
+            this.btnProcesamientoDatos.Location = new System.Drawing.Point(458, 258);
             this.btnProcesamientoDatos.Name = "btnProcesamientoDatos";
             this.btnProcesamientoDatos.Size = new System.Drawing.Size(146, 63);
             this.btnProcesamientoDatos.TabIndex = 16;
             this.btnProcesamientoDatos.Text = "      Procesamiento de Datos";
             this.btnProcesamientoDatos.UseVisualStyleBackColor = false;
             // 
+            // btnTesoreria
+            // 
+            this.btnTesoreria.BackColor = System.Drawing.Color.White;
+            this.btnTesoreria.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnTesoreria.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTesoreria.Image = ((System.Drawing.Image)(resources.GetObject("btnTesoreria.Image")));
+            this.btnTesoreria.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTesoreria.Location = new System.Drawing.Point(148, 327);
+            this.btnTesoreria.Name = "btnTesoreria";
+            this.btnTesoreria.Size = new System.Drawing.Size(150, 63);
+            this.btnTesoreria.TabIndex = 17;
+            this.btnTesoreria.Text = "            Tesorería";
+            this.btnTesoreria.UseVisualStyleBackColor = false;
+            // 
+            // btnDireccion
+            // 
+            this.btnDireccion.BackColor = System.Drawing.Color.White;
+            this.btnDireccion.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnDireccion.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDireccion.Image = ((System.Drawing.Image)(resources.GetObject("btnDireccion.Image")));
+            this.btnDireccion.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDireccion.Location = new System.Drawing.Point(302, 327);
+            this.btnDireccion.Name = "btnDireccion";
+            this.btnDireccion.Size = new System.Drawing.Size(150, 63);
+            this.btnDireccion.TabIndex = 18;
+            this.btnDireccion.Text = "            Dirección";
+            this.btnDireccion.UseVisualStyleBackColor = false;
+            // 
+            // btnTeneduriaLibros
+            // 
+            this.btnTeneduriaLibros.BackColor = System.Drawing.Color.White;
+            this.btnTeneduriaLibros.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnTeneduriaLibros.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTeneduriaLibros.Image = ((System.Drawing.Image)(resources.GetObject("btnTeneduriaLibros.Image")));
+            this.btnTeneduriaLibros.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTeneduriaLibros.Location = new System.Drawing.Point(458, 325);
+            this.btnTeneduriaLibros.Name = "btnTeneduriaLibros";
+            this.btnTeneduriaLibros.Size = new System.Drawing.Size(146, 63);
+            this.btnTeneduriaLibros.TabIndex = 19;
+            this.btnTeneduriaLibros.Text = "            Teneduría de Libros";
+            this.btnTeneduriaLibros.UseVisualStyleBackColor = false;
+            // 
             // FrmPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(767, 444);
+            this.Controls.Add(this.btnTeneduriaLibros);
+            this.Controls.Add(this.btnDireccion);
+            this.Controls.Add(this.btnTesoreria);
             this.Controls.Add(this.btnProcesamientoDatos);
             this.Controls.Add(this.barraTituloRibbon1);
             this.Controls.Add(this.label2);
@@ -310,5 +358,8 @@
         private BarraTituloRibbon barraTituloRibbon1;
         public System.Windows.Forms.Button btnProcesamientoDatos;
         public System.Windows.Forms.Button btnUsuarios;
+        public System.Windows.Forms.Button btnTesoreria;
+        public System.Windows.Forms.Button btnDireccion;
+        public System.Windows.Forms.Button btnTeneduriaLibros;
     }
 }

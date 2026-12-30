@@ -149,7 +149,7 @@ namespace CapaDatos
         }
 
         // Buscar expediente por Carátula (para búsqueda mientras escribe)
-        public DataTable BuscarExpedientexCaratula(string caratula)
+        public DataTable BuscarExpedientexCaratula(string caratula, int sectorDestinoId = 0)
         {
             DataTable DtResultado = new DataTable("expedientes");
             using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
@@ -160,6 +160,7 @@ namespace CapaDatos
                     {
                         SqlCmd.CommandType = CommandType.StoredProcedure;
                         SqlCmd.Parameters.Add("@caratula", SqlDbType.VarChar, 250).Value = caratula;
+                        SqlCmd.Parameters.Add("@sector_destino_id", SqlDbType.Int).Value = sectorDestinoId;
 
                         SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                         SqlDat.Fill(DtResultado);
@@ -172,6 +173,7 @@ namespace CapaDatos
             }
             return DtResultado;
         }
+
 
         // Registrar un pase / movimiento de expediente
         public string InsertarSeguimientoExpediente(int expedienteId, int sectorDestinoId, int estadoId, int usuarioId, string sectorOrigenNombre, string comentario)
@@ -257,6 +259,42 @@ namespace CapaDatos
             }
             return rpta;
         }
+
+        //Para obtener el numero mas grande para generar número de exediente
+        public int NumeroMaximoExpedientes()
+        {
+            int maxNumero = 0;
+            using (SqlConnection SqlCon = new SqlConnection(Conexion.Cn))
+            {
+                try
+                {
+                    SqlCon.Open();
+                    using (SqlCommand SqlCmd = new SqlCommand("NumeroMaximoExpedientes", SqlCon))
+                    {
+                        SqlCmd.CommandType = CommandType.StoredProcedure;
+
+                        SqlParameter parMax = new SqlParameter("@MaxNumero", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+                        SqlCmd.Parameters.Add(parMax);
+
+                        SqlCmd.ExecuteNonQuery();
+
+                        if (parMax.Value != null && parMax.Value != DBNull.Value)
+                        {
+                            maxNumero = Convert.ToInt32(parMax.Value);
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                    maxNumero = -1;
+                }
+            }
+            return maxNumero;
+        }
+
 
     }
 }

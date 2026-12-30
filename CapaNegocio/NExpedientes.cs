@@ -43,11 +43,11 @@ namespace CapaNegocio
             return Obj.BuscarExpedientexNumero(expedienteInterno);
         }
 
-        public static DataTable BuscarExpedientexCaratula(string caratula)
+        public static DataTable BuscarExpedientexCaratula(string caratula, int sectorDestinoId = 0)
         {
-            DExpedientes Obj = new DExpedientes();
-            return Obj.BuscarExpedientexCaratula(caratula);
+            return new DExpedientes().BuscarExpedientexCaratula(caratula, sectorDestinoId);
         }
+
 
         public static string InsertarSeguimientoExpediente(int expedienteId, int sectorDestinoId, int estadoId, int usuarioId, string sectorOrigenNombre, string comentario)
         {
@@ -66,6 +66,20 @@ namespace CapaNegocio
             DExpedientes Obj = new DExpedientes();
             return Obj.RecibirSeguimientoExpediente(expedienteId, usuarioReceptorId);
         }
+
+        public static string GenerarProximoNumeroExpediente()
+        {
+            int maxActual = new DExpedientes().NumeroMaximoExpedientes();
+            int siguiente = maxActual + 1;
+            return $"04-{siguiente}";
+        }
+
+        public static int ObtenerNumeroMaximoExpedientes()
+        {
+            return new DExpedientes().NumeroMaximoExpedientes();
+        }
+
+
 
     }
 }

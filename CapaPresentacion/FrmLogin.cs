@@ -114,26 +114,49 @@ namespace CapaPresentacion
 
                 switch (idSectoresInternos)
                 {
+                    case 8:
+                        MessageBox.Show("Ingreso por División Tesorería");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
+                        break;
+
                     case 15:
                         MessageBox.Show("Ingreso por Procesamiento de Datos");
                         principal.btnCompras.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
                         principal.btnTransporte.Enabled = false;
                         principal.btnContable.Enabled = false;
                         principal.btnIndustriales.Enabled = false;
                         principal.btnComunicaciones.Enabled = false;
                         principal.btnIntendencia.Enabled = false;
                         principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTesoreria.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
                         break;
 
                     case 16:
                         MessageBox.Show("Ingreso por Comunicaciones");
                         principal.btnCompras.Enabled = false;
                         principal.btnTransporte.Enabled = false;
+                        principal.btnProcesamiento.Enabled=false;
+                        principal.btnTesoreria.Enabled=false;
                         principal.btnContable.Enabled = false;
                         principal.btnIndustriales.Enabled = false;
                         principal.btnProcesamientoDatos.Enabled = false;
                         principal.btnIntendencia.Enabled = false;
                         principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
                         break;
 
                     case 17:
@@ -141,10 +164,14 @@ namespace CapaPresentacion
                         principal.btnCompras.Enabled = false;
                         principal.btnTransporte.Enabled = false;
                         principal.btnContable.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
                         principal.btnIndustriales.Enabled = false;
                         principal.btnComunicaciones.Enabled = false;
-                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnTesoreria.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
                         principal.btnUsuarios.Enabled=false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
                         break;
 
                     case 18:
@@ -153,20 +180,77 @@ namespace CapaPresentacion
                         principal.btnIntendencia.Enabled = false;
                         principal.btnContable.Enabled = false;
                         principal.btnIndustriales.Enabled = false;
+                        principal.btnTesoreria.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
                         principal.btnComunicaciones.Enabled = false;
                         principal.btnProcesamiento.Enabled = false;
                         principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
+                        break;
+                    
+                    case 3:
+                        MessageBox.Show("Ingreso por División Compras");
+                        principal.btnCompras.Enabled = true;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnTesoreria.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnUsuarios.Enabled = true;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
                         break;
 
                     case 19:
                         MessageBox.Show("Ingreso por Industriales");
                         principal.btnCompras.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
                         principal.btnTransporte.Enabled = false;
                         principal.btnContable.Enabled = false;
-                        principal.btnIndustriales.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
+                        principal.btnIndustriales.Enabled = true;
+                        principal.btnTesoreria.Enabled = false;
                         principal.btnComunicaciones.Enabled = false;
                         principal.btnProcesamiento.Enabled = false;
                         principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = false;
+                        break;
+
+                    case 9:
+                        MessageBox.Show("Ingreso por Dirección");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnTesoreria.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = true;
+                        principal.btnTeneduriaLibros.Enabled = false;
+                        break;
+
+                    case 5:
+                        MessageBox.Show("Ingreso por Teneduría de Libros");
+                        principal.btnCompras.Enabled = false;
+                        principal.btnIntendencia.Enabled = false;
+                        principal.btnTransporte.Enabled = false;
+                        principal.btnContable.Enabled = false;
+                        principal.btnProcesamientoDatos.Enabled = false;
+                        principal.btnIndustriales.Enabled = false;
+                        principal.btnTesoreria.Enabled = false;
+                        principal.btnComunicaciones.Enabled = false;
+                        principal.btnProcesamiento.Enabled = false;
+                        principal.btnUsuarios.Enabled = false;
+                        principal.btnDireccion.Enabled = false;
+                        principal.btnTeneduriaLibros.Enabled = true;
                         break;
 
                     default:
